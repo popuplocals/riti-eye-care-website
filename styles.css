@@ -2121,3 +2121,35 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
 .tech--monitors .tm__photo{flex:1;aspect-ratio:auto;min-height:260px}
 .tech--monitors .tm__grid{grid-auto-rows:1fr}
 @media (max-width:900px){.tech--monitors .tm__photo{flex:none;aspect-ratio:4/3}}
+
+/* ===== Technology cards: premium dark device look ===== */
+.tech--monitors .mc{position:relative;background:linear-gradient(165deg,#0a5a2e 0%,#05341b 100%);border:1px solid rgba(154,200,208,.18);border-radius:24px;
+  padding:12px 12px 22px;color:#fff;box-shadow:0 30px 50px -34px rgba(6,97,49,.8),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;isolation:isolate}
+.tech--monitors .mc::before{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,170,48,.35),transparent 65%);z-index:-1;transition:transform .5s ease,opacity .5s;opacity:.6}
+.tech--monitors .mc:hover{transform:translateY(-6px);border-color:#9AC8D0;box-shadow:0 40px 60px -30px rgba(6,97,49,.85),0 0 0 1px #9AC8D0}
+.tech--monitors .mc:hover::before{transform:scale(1.35);opacity:1}
+.tech--monitors .mc__screen{border-radius:16px;background:
+  linear-gradient(rgba(154,200,208,.07) 1px,transparent 1px) 0 0/16px 16px,
+  linear-gradient(90deg,rgba(154,200,208,.07) 1px,transparent 1px) 0 0/16px 16px,
+  radial-gradient(ellipse at 50% 35%,#0c8443 0%,#04301a 85%);
+  box-shadow:inset 0 0 0 1px rgba(154,200,208,.25),inset 0 0 30px rgba(0,0,0,.5)}
+.tech--monitors .mc__screen::after{display:none}
+.mc__corners{position:absolute;inset:8px;pointer-events:none;
+  background:
+   linear-gradient(#9AC8D0,#9AC8D0) 0 0/14px 2px,linear-gradient(#9AC8D0,#9AC8D0) 0 0/2px 14px,
+   linear-gradient(#9AC8D0,#9AC8D0) 100% 0/14px 2px,linear-gradient(#9AC8D0,#9AC8D0) 100% 0/2px 14px,
+   linear-gradient(#9AC8D0,#9AC8D0) 0 100%/14px 2px,linear-gradient(#9AC8D0,#9AC8D0) 0 100%/2px 14px,
+   linear-gradient(#9AC8D0,#9AC8D0) 100% 100%/14px 2px,linear-gradient(#9AC8D0,#9AC8D0) 100% 100%/2px 14px;
+  background-repeat:no-repeat;opacity:.7}
+.mc__sweep{position:absolute;top:0;bottom:0;left:-30%;width:30%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(154,200,208,.18),transparent);opacity:0}
+.tech--monitors .mc:hover .mc__sweep{animation:mcSweep 1.1s ease-out}
+@keyframes mcSweep{0%{left:-30%;opacity:1}100%{left:100%;opacity:1}}
+.tech--monitors .mc__led{right:12px;top:12px;width:8px;height:8px;background:#4AAA30;box-shadow:0 0 0 3px rgba(74,170,48,.25),0 0 10px #4AAA30}
+@media (prefers-reduced-motion:no-preference){.tech--monitors .mc__led{animation:mcLed 2s ease-in-out infinite}}
+@keyframes mcLed{0%,100%{opacity:1}50%{opacity:.35}}
+.tech--monitors .mc dt{margin:18px 8px 0;color:#fff;font-size:22px}
+.tech--monitors .mc dd{margin:6px 8px 0;color:#cfe5e9;font-size:14.5px}
+.tech--monitors .mc dt::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:3px;
+  background:#3F929D;box-shadow:inset 0 0 0 3px #9AC8D0}
