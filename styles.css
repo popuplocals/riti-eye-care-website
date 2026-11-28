@@ -1630,7 +1630,7 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
 .mc dt{margin-top:14px;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:22px;letter-spacing:.03em;color:var(--brand-dkgreen)}
 .mc dd{margin:4px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.5}
 /* diagram strokes */
-.mc svg *{fill:none;stroke:var(--brand-aqua);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mc svg:not(.anim) *{fill:none;stroke:var(--brand-aqua);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mc--oct .l2{stroke:var(--brand-green)} .mc--oct .l4{stroke:#d9d9d9;opacity:.7}
 .mc--oct .scan{fill:rgba(154,200,208,.55);stroke:none}
 .mc--vf .vf-d{fill:var(--brand-aqua);stroke:none;opacity:.25}

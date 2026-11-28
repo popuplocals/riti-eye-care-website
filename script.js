@@ -369,3 +369,11 @@
     update();
   }
 })();
+
+/* Technology story animations: show the finished "result" frame when motion is reduced */
+(function () {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.mc svg.anim').forEach(function (svg) {
+    try { svg.pauseAnimations(); svg.setCurrentTime(5.6); } catch (e) {}
+  });
+})();
