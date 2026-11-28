@@ -2161,3 +2161,9 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
 .tech--monitors .tm__photo{flex:none;aspect-ratio:4/3;min-height:0}
 @media (max-width:900px){.tech--monitors .tm__intro{position:static}}
 .tech--monitors .mc dt::before{content:none;display:none}
+/* Technology cards: even spacing */
+.tech--monitors .tm__grid{grid-auto-rows:auto;gap:20px}
+.tech--monitors .mc{display:flex;flex-direction:column;padding:12px 12px 24px}
+.tech--monitors .mc dt{margin:20px 12px 0;line-height:1.1}
+.tech--monitors .mc dd{margin:8px 12px 0;line-height:1.55}
+.tech--monitors .mc dd.mc__hi{align-self:flex-start;margin:10px 12px 0}
