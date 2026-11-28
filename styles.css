@@ -2160,3 +2160,4 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
 .tech--monitors .tm__intro{position:sticky;top:110px}
 .tech--monitors .tm__photo{flex:none;aspect-ratio:4/3;min-height:0}
 @media (max-width:900px){.tech--monitors .tm__intro{position:static}}
+.tech--monitors .mc dt::before{content:none;display:none}
