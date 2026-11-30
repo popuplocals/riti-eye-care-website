@@ -3,25 +3,45 @@
 (function () {
   'use strict';
 
+  /* [name, description, label, photo, photo alt]. Photos: free-licence Unsplash photos hot-linked from
+     images.unsplash.com, the same ones as the v2 site's service cards (credits listed in v2 site/js/content.js). */
   const SPECIALITIES = [
-    ['General Eye Check-up & Vision Testing', 'Complete eye examination with accurate glasses prescription, eye pressure screening and early detection of eye disease.'],
-    ['Cataract Treatment', 'Advanced, stitch-less cataract surgery with premium lens options for clear vision and quick recovery.'],
-    ['Glaucoma', 'Early detection, eye pressure management, laser and surgical treatment to prevent permanent vision loss.'],
-    ['Diabetic Retinopathy', 'Retina screening, OCT scans, laser treatment and injections to protect the sight of patients with diabetes.'],
-    ['Medical Retina', 'Diagnosis and medical management of retinal diseases including macular degeneration and vascular disorders.'],
-    ['Vitreo-Retina', 'Surgical care for retinal detachment, vitreous haemorrhage, macular holes and other complex retinal conditions.'],
-    ['Pediatric Ophthalmology', 'Child-friendly eye care for refractive errors, lazy eye and developmental eye problems in children.'],
-    ['Squint (Strabismus)', 'Evaluation and correction of misaligned eyes in children and adults, including surgical treatment.'],
-    ['Cornea', 'Treatment of corneal infections, injuries, keratoconus and dry eye, including corneal transplant procedures.'],
-    ['Dry Eye & Allergy Management', 'Relief from burning, watering, itching and red eyes through tear film evaluation and targeted therapy.'],
-    ['Uveitis', 'Specialised care for inflammation inside the eye, with treatment to control flare-ups and protect vision.'],
-    ['Neuro-Ophthalmology', 'Care for optic nerve disorders, double vision and vision problems linked to the brain and nervous system.'],
-    ['Oculoplastics', 'Surgery for droopy eyelids, blocked tear ducts, orbital conditions and cosmetic corrections around the eye.'],
-    ['Myopia Management', 'Programmes to slow the progression of short-sightedness in children and young adults.'],
-    ['Contact Lens', 'Expert fitting for soft, rigid and specialty contact lenses with training for safe, comfortable wear.'],
-    ['Low Vision', 'Aids, devices and rehabilitation to help patients with permanent vision impairment make the most of their sight.'],
-    ['Orthoptics', 'Eye exercises and therapies to improve coordination, binocular vision and eye muscle control.'],
-    ['Optical & Diagnostic Services', 'In-house optical shop with branded frames and lenses, plus OCT, visual field, pachymetry and biometry tests.']
+    ['General Eye Check-up & Vision Testing', 'Complete eye examination with accurate glasses prescription, eye pressure screening and early detection of eye disease.',
+      'Whole eye', 'https://images.unsplash.com/photo-1758206524001-56b1b1ec72cf?w=800&q=75&auto=format&fit=crop', 'Eye doctor pointing to a letter on an eye chart during a vision test'],
+    ['Cataract Treatment', 'Advanced, stitch-less cataract surgery with premium lens options for clear vision and quick recovery.',
+      'Lens', 'https://images.unsplash.com/photo-1551601651-bc60f254d532?w=800&q=75&auto=format&fit=crop', 'Surgeon in a mask and magnifying surgical loupes at work'],
+    ['Glaucoma', 'Early detection, eye pressure management, laser and surgical treatment to prevent permanent vision loss.',
+      'Optic nerve', 'https://images.unsplash.com/photo-1766310549795-dd0fc75d499f?w=800&q=75&auto=format&fit=crop', 'Doctor examining a patient\'s eye at a slit lamp'],
+    ['Diabetic Retinopathy', 'Retina screening, OCT scans, laser treatment and injections to protect the sight of patients with diabetes.',
+      'Retina', 'https://images.unsplash.com/photo-1632054224659-280be3239aff?w=800&q=75&auto=format&fit=crop', 'Doctor checking the back of a smiling patient\'s eye with an ophthalmoscope'],
+    ['Medical Retina', 'Diagnosis and medical management of retinal diseases including macular degeneration and vascular disorders.',
+      'Retina', 'https://images.unsplash.com/photo-1483519173755-be893fab1f46?w=800&q=75&auto=format&fit=crop', 'Macro close-up of a human eye and pupil'],
+    ['Vitreo-Retina', 'Surgical care for retinal detachment, vitreous haemorrhage, macular holes and other complex retinal conditions.',
+      'Retina', 'https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=800&q=75&auto=format&fit=crop', 'Surgical team in scrubs operating under bright theatre lights'],
+    ['Pediatric Ophthalmology', 'Child-friendly eye care for refractive errors, lazy eye and developmental eye problems in children.',
+      'Growing eyes', 'https://images.unsplash.com/photo-1632054226038-ed6997bfce1f?w=800&q=75&auto=format&fit=crop', 'Young girl having her eyes checked by a doctor with an ophthalmoscope'],
+    ['Squint (Strabismus)', 'Evaluation and correction of misaligned eyes in children and adults, including surgical treatment.',
+      'Eye muscles', 'https://images.unsplash.com/photo-1536248387525-e4730d1feda3?w=800&q=75&auto=format&fit=crop', 'Close-up of a child\'s eye looking to the side'],
+    ['Cornea', 'Treatment of corneal infections, injuries, keratoconus and dry eye, including corneal transplant procedures.',
+      'Cornea', 'https://images.unsplash.com/photo-1542647879-d84f68115c67?w=800&q=75&auto=format&fit=crop', 'Close-up of a clear blue eye held open'],
+    ['Dry Eye & Allergy Management', 'Relief from burning, watering, itching and red eyes through tear film evaluation and targeted therapy.',
+      'Tear film', 'https://images.unsplash.com/photo-1750125625145-7be950011e4c?w=800&q=75&auto=format&fit=crop', 'Hand holding a bottle of eye drops'],
+    ['Uveitis', 'Specialised care for inflammation inside the eye, with treatment to control flare-ups and protect vision.',
+      'Inside the eye', 'https://images.unsplash.com/photo-1758061410087-1990dd62f8eb?w=800&q=75&auto=format&fit=crop', 'Close-up of a blue eye with a detailed iris'],
+    ['Neuro-Ophthalmology', 'Care for optic nerve disorders, double vision and vision problems linked to the brain and nervous system.',
+      'Optic nerve & brain', 'https://images.unsplash.com/photo-1631563019676-dade0dbdb8fc?w=800&q=75&auto=format&fit=crop', 'Rows of brain MRI scans on a light box'],
+    ['Oculoplastics', 'Surgery for droopy eyelids, blocked tear ducts, orbital conditions and cosmetic corrections around the eye.',
+      'Eyelids', 'https://images.unsplash.com/photo-1530707114297-4af4b3cafe16?w=800&q=75&auto=format&fit=crop', 'Close-up of an eye and eyelid'],
+    ['Myopia Management', 'Programmes to slow the progression of short-sightedness in children and young adults.',
+      'Growing eyes', 'https://images.unsplash.com/photo-1593194777536-e155e6d100b2?w=800&q=75&auto=format&fit=crop', 'Smiling girl wearing pink glasses'],
+    ['Contact Lens', 'Expert fitting for soft, rigid and specialty contact lenses with training for safe, comfortable wear.',
+      'Vision correction', 'https://images.unsplash.com/photo-1582143434535-eba55a806718?w=800&q=75&auto=format&fit=crop', 'Clear contact lenses laid out on a white surface'],
+    ['Low Vision', 'Aids, devices and rehabilitation to help patients with permanent vision impairment make the most of their sight.',
+      'Vision support', 'https://images.unsplash.com/photo-1786840506907-f4911c1ee3b0?w=800&q=75&auto=format&fit=crop', 'Magnifying glass resting on a page of printed text'],
+    ['Orthoptics', 'Eye exercises and therapies to improve coordination, binocular vision and eye muscle control.',
+      'Eye coordination', 'https://images.unsplash.com/photo-1539036776273-021ec1d78bec?w=800&q=75&auto=format&fit=crop', 'Child looking through a phoropter during an eye test'],
+    ['Optical & Diagnostic Services', 'In-house optical shop with branded frames and lenses, plus OCT, visual field, pachymetry and biometry tests.',
+      'Riti Opticals', 'https://images.unsplash.com/photo-1788347101988-bf40abcbb2c7?w=800&q=75&auto=format&fit=crop', 'Rows of eyeglass frames on lit shelves in an optical store']
   ];
 
   const FAQS = [
@@ -31,7 +51,7 @@
     ['Do you accept health insurance?', 'Yes, we accept most health insurance policies. Call us to check your policy.'],
     ['At what age should children get their first eye test?', "Get one before your child starts school, or earlier if you notice squinting, rubbing of eyes or sitting too close to the TV."],
     ['Do you offer home visits?', 'Yes. Book a home visit through our website or call us.'],
-    ['Which cities do you have hospitals in?', 'Rewari, Lucknow and Prayagraj.']
+    ['Which cities do you have hospitals in?', 'Lucknow, Prayagraj and Rewari.']
   ];
 
   /* Package prices are blank (₹[__]) in the source PDF. Fill these in once
@@ -72,29 +92,78 @@
     </li>`).join('');
 
   const panelInner = document.querySelector('.spec__panel-inner');
-  const ring = document.querySelector('.spec__ring');
   const pNum = document.getElementById('spec-num');
+  const pPart = document.getElementById('spec-part');
   const pTitle = document.getElementById('spec-title');
   const pDesc = document.getElementById('spec-desc');
   const pBook = document.getElementById('spec-book');
   const mqMobile = window.matchMedia('(max-width: 900px)');
 
+  // moving dot picture for each service (spec-dots.js; drawings from the first website), same order as SPECIALITIES
+  const DOT_KEYS = ['checkup', 'cataract', 'glaucoma', 'retina', 'medretina', 'vitreo', 'kids', 'squint', 'cornea',
+    'dryeye', 'uveitis', 'neuro', 'oculoplastics', 'myopia', 'contactlens', 'lowvision', 'orthoptics', 'optical'];
+  const dotCanvas = document.getElementById('spec-canvas');
+  const legend = document.getElementById('spec-legend');
+  if (legend) legend.innerHTML = SPECIALITIES.map(() => '<li></li>').join('');
+  const legendDots = legend ? [...legend.children] : [];
+  if (dotCanvas && window.RitiDots) window.RitiDots.mount(dotCanvas);
+
+  let swapTimer, current = 0;
   function showPanel(i, animate) {
     const s = SPECIALITIES[i];
     const apply = () => {
       pNum.textContent = pad(i + 1);
+      if (pPart) pPart.textContent = s[2];
       pTitle.textContent = s[0];
       pDesc.textContent = s[1];
       pBook.dataset.disease = s[0];
-      panelInner.classList.remove('is-swapping');
+      // replay the staggered entrance (photo, label, title, text, link) for the new item
+      panelInner.classList.remove('is-swapping', 'is-in');
+      if (animate && !reduceMotion) { void panelInner.offsetWidth; panelInner.classList.add('is-in'); }
     };
-    const ap = document.querySelector('.spec__aperture svg');
-    if (ap) ap.style.transform = `rotate(${i * 20}deg)`;
-    if (ring) ring.style.transform = `rotate(${i * 20}deg) translate(${(i % 3) * -12}px, ${(i % 4) * 10}px)`;
-    if (animate && !reduceMotion) { panelInner.classList.add('is-swapping'); setTimeout(apply, 180); }
+    // the dots start sweeping into the new picture straight away; the text follows a moment later
+    if (window.RitiDots) window.RitiDots.show(DOT_KEYS[i], !animate);
+    legendDots.forEach((d, k) => { d.classList.toggle('is-on', k === i); d.classList.toggle('is-done', k < i); });
+    clearTimeout(swapTimer);   // moving fast over the list: only the last item hovered is shown
+    if (animate && !reduceMotion) { panelInner.classList.add('is-swapping'); swapTimer = setTimeout(apply, 70); }
     else apply();
   }
   showPanel(0, false);
+
+  // desktop: as the list scrolls past the middle of the screen, the card follows (like the reference recording);
+  // pointing at a row still wins while the mouse is over the list
+  let overList = false, specTick = false;
+  list.addEventListener('mouseenter', () => { overList = true; });
+  list.addEventListener('mouseleave', () => { overList = false; });
+  function followScroll() {
+    specTick = false;
+    if (mqMobile.matches || overList) return;
+    const r = list.getBoundingClientRect(), mid = window.innerHeight * 0.5;
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    const btns = list.querySelectorAll('.spec__btn');
+    let best = 0, dist = Infinity;
+    btns.forEach((b, k) => { const br = b.getBoundingClientRect(); const d = Math.abs(br.top + br.height / 2 - mid); if (d < dist) { dist = d; best = k; } });
+    select(best);
+  }
+  window.addEventListener('scroll', () => { if (!specTick) { specTick = true; requestAnimationFrame(followScroll); } }, { passive: true });
+
+  // desktop: pointing at (or tabbing to) a service shows its details in the card, no click needed
+  function select(i) {
+    if (i === current) return;
+    current = i;
+    list.querySelectorAll('.spec__btn').forEach(b => b.setAttribute('aria-expanded', String(+b.dataset.i === i)));
+    showPanel(i, true);
+  }
+  list.addEventListener('mouseover', e => {
+    if (mqMobile.matches) return;
+    const btn = e.target.closest('.spec__btn');
+    if (btn) select(+btn.dataset.i);
+  });
+  list.addEventListener('focusin', e => {
+    if (mqMobile.matches) return;
+    const btn = e.target.closest('.spec__btn');
+    if (btn) select(+btn.dataset.i);
+  });
 
   list.addEventListener('click', e => {
     const btn = e.target.closest('.spec__btn');
@@ -104,7 +173,29 @@
     list.querySelectorAll('.spec__btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
     // On mobile, tapping an open item closes it; on desktop one item is always selected.
     btn.setAttribute('aria-expanded', mqMobile.matches && wasOpen ? 'false' : 'true');
-    if (!mqMobile.matches) showPanel(i, true);
+    if (!mqMobile.matches && i !== current) { current = i; showPanel(i, true); }
+    if (mqMobile.matches && !wasOpen) placeStage(i, true);
+  });
+
+  /* phones (user 2026-11-30 "Yes, on phones too"): the one moving dot picture moves into the service that is open,
+     above its text; back in the card on wider screens */
+  const stage = document.querySelector('.spec-dots__stage');
+  const stageHome = stage && stage.parentNode, stageNext = stage && stage.nextSibling;
+  function placeStage(i, animate) {
+    if (!stage) return;
+    if (mqMobile.matches) {
+      const box = document.querySelector(`#spec-d-${i} > div`);
+      if (box && stage.parentNode !== box) box.prepend(stage);
+      if (window.RitiDots) window.RitiDots.show(DOT_KEYS[i], !animate);
+    } else if (stage.parentNode !== stageHome) {
+      stageHome.insertBefore(stage, stageNext);
+      if (window.RitiDots) window.RitiDots.show(DOT_KEYS[current], true);
+    }
+  }
+  placeStage(0, false);
+  mqMobile.addEventListener('change', () => {
+    const open = list.querySelector('.spec__btn[aria-expanded="true"]');
+    placeStage(open ? +open.dataset.i : current, false);
   });
   // keyboard: arrow keys move through the index
   list.addEventListener('keydown', e => {
@@ -116,6 +207,248 @@
     const next = btns[(idx + (e.key === 'ArrowDown' ? 1 : -1) + btns.length) % btns.length];
     next.focus();
   });
+
+  /* ---------- looping Riti eye (header + services card) ----------
+     The eye animation (riti-eye-intro.webp) builds the logo and stops on the clean frame.
+     Where the browser can decode it (ImageDecoder), we draw it on a canvas as a smooth loop:
+     build -> hold on the clean logo -> un-build in reverse -> build again (no jump, no crossfade).
+     Elsewhere, and with "reduce motion" on, the <img> plays once and stays on the clean logo. */
+  (async function eyeLoop() {
+    const imgs = [...document.querySelectorAll('img[data-eye-loop]')];
+    if (!imgs.length || reduceMotion || !('ImageDecoder' in window)) return;
+    try {
+      const buf = await (await fetch(imgs[0].getAttribute('src'))).arrayBuffer();
+      const dec = new ImageDecoder({ data: buf, type: 'image/webp' });
+      await dec.tracks.ready;
+      const n = dec.tracks.selectedTrack.frameCount;
+      const frames = [];
+      for (let k = 0; k < n; k++) {
+        const { image } = await dec.decode({ frameIndex: k });
+        frames.push(await createImageBitmap(image));
+        image.close();
+      }
+      dec.close();
+      const W = frames[0].width, H = frames[0].height;
+      const ctxs = imgs.map(img => {
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H; c.className = 'eye-canvas';
+        c.setAttribute('aria-hidden', 'true');
+        img.replaceWith(c);
+        return c.getContext('2d');
+      });
+      // timeline: frames 0..last (42 ms each), hold the clean logo, then last-1..1 back down
+      const STEP = 42, HOLD = 2400, last = n - 1;
+      const seq = [];
+      for (let k = 0; k <= last; k++) seq.push([k, k === last ? HOLD : STEP]);
+      for (let k = last - 1; k >= 1; k--) seq.push([k, STEP]);
+      let at = 0, shown = -1, t0 = performance.now();
+      const draw = k => { if (k === shown) return; shown = k; ctxs.forEach(g => { g.clearRect(0, 0, W, H); g.drawImage(frames[k], 0, 0); }); };
+      const tick = now => {
+        if (now - t0 > 6000) { t0 = now; at = 0; }   // back from a hidden tab: restart instead of fast-forwarding
+        while (now - t0 >= seq[at][1]) { t0 += seq[at][1]; at = (at + 1) % seq.length; }
+        draw(seq[at][0]);
+        requestAnimationFrame(tick);
+      };
+      draw(0);
+      requestAnimationFrame(tick);
+    } catch (err) { /* keep the play-once <img> */ }
+  })();
+
+  /* ---------- Insurance & empanelments: partners per centre ----------
+     Lucknow: insurance & TPA only (user 2026-11-30: no Ayushman / CGHS / Pandit Deen Dayal there); the 19 names
+       are the v2 list (Prayagraj + Rewari combined; Lucknow is not on ritieyecare.com/empanelment).
+     Prayagraj: v2 list (ritieyecare.com/empanelment).
+     Rewari: from Riti's Instagram post of 13 Oct 2026 (GIC empanelment): GIC, ECHS, Haryana Government,
+       Ayushman Bharat (PM-JAY) + the insurers named there, "& many more".
+     Logos are hot-linked (Wikimedia Commons, the schemes' own sites, Google site icons); a partner without a logo,
+     or whose logo fails to load, gets a letter badge. */
+  (function insurance() {
+    const box = document.getElementById('ins-list');
+    if (!box) return;
+    const INSURANCE = [
+      { city: 'Lucknow', govt: [],
+        tpa: ['Acko General Insurance', 'Aditya Birla Health Insurance', 'Bajaj Allianz Health Insurance', 'Cafe Gramin', 'Care Health Insurance', 'Chola MS General Insurance', 'HDFC Health Insurance', 'ICICI Lombard', 'IFFCO Tokio', 'Manipal Cigna', 'Medi Assist TPA', 'Niva Bupa Insurance (Max Bupa)', 'Reliance General Insurance', 'Safeway TPA (Health Assist TPA)', 'SBI General Insurance', 'Star Health Insurance', 'Tata AIG', 'Universal Sompo General Insurance', 'Vidal Health TPA'],
+        more: true },
+      { city: 'Prayagraj', govt: ['Ayushman Bharat', 'CGHS', 'Pandit Deen Dayal'],
+        tpa: ['Acko General Insurance', 'Aditya Birla Group Insurance', 'Cafe Gramin', 'IFFCO Tokio', 'ICICI Lombard', 'Niva Bupa Insurance', 'SBI General Insurance', 'Care Health Insurance', 'Chola MS General Insurance', 'Reliance General Insurance', 'Manipal Cigna', 'Medi Assist TPA', 'Tata AIG'],
+        more: true },
+      { city: 'Rewari', govt: ['General Insurance Corporation of India (GIC)', 'ECHS', 'Haryana Government', 'Ayushman Bharat (PM-JAY)'],
+        tpa: ['Bajaj Allianz', 'Bharti AXA', 'Chola MS', 'Kotak General Insurance', 'SBI General Insurance', 'Magma HDI', 'Digit', 'Edelweiss (now Zuno)', 'COGO by DHFL', 'ICICI Lombard'],
+        more: true }
+    ];
+    const LOGOS = [
+      ['ayushman', 'https://nha.gov.in/images/82f9210ecaf9bc53ac14.png'],
+      ['cghs', 'https://cghs.mohfw.gov.in/AHIMSG5/hissso/portal/images/logo.jpg'],
+      ['acko', 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/ACKO_new_logo.svg/330px-ACKO_new_logo.svg.png'],
+      ['bajaj', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Bajaj_Allianz_Insurance.svg/330px-Bajaj_Allianz_Insurance.svg.png'],
+      ['care health', 'https://upload.wikimedia.org/wikipedia/commons/d/dc/Care_Health_Insurance_Logo.png'],
+      ['chola', 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Cholainsurancelogo.jpg'],
+      ['hdfc', 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/HDFC-Ergo-logo.png/330px-HDFC-Ergo-logo.png'],
+      ['iffco', 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/IFFCO_TOKIO_Logo.svg/330px-IFFCO_TOKIO_Logo.svg.png'],
+      ['star health', 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Star_Health_and_Allied_Insurance.svg/330px-Star_Health_and_Allied_Insurance.svg.png'],
+      ['universal sompo', 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Usgi-logo.svg/330px-Usgi-logo.svg.png'],
+      ['tata aig', 'https://upload.wikimedia.org/wikipedia/commons/0/03/TATA_AIG_logo.png'],
+      ['reliance', 'https://upload.wikimedia.org/wikipedia/commons/1/17/Logo-reliance-general-insurance-1.png'],
+      ['bupa', 'https://upload.wikimedia.org/wikipedia/commons/1/14/Niva_Bupa_Logo.jpg'],
+      ['icici', 'https://www.google.com/s2/favicons?domain=icicilombard.com&sz=128'],
+      ['aditya birla', 'https://www.google.com/s2/favicons?domain=adityabirlacapital.com&sz=128'],
+      ['haryana', 'https://www.google.com/s2/favicons?domain=haryana.gov.in&sz=128'],
+      ['magma', 'https://www.google.com/s2/favicons?domain=www.magmainsurance.com&sz=128'],
+      ['dhfl', 'https://www.google.com/s2/favicons?domain=www.dhflinsurance.com&sz=128'],
+      // added 2026-11-30 ("place img for all these")
+      ['general insurance corporation', 'https://upload.wikimedia.org/wikipedia/en/thumb/f/fa/General_Insurance_Corporation_of_India.svg/330px-General_Insurance_Corporation_of_India.svg.png'],
+      ['sbi', 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/SBI-logo.svg/330px-SBI-logo.svg.png'],
+      ['kotak', 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Zurich-Kotak-Logo2024.png/330px-Zurich-Kotak-Logo2024.png'],
+      ['digit', 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Digit_Insurance.jpg/330px-Digit_Insurance.jpg'],
+      ['bharti', 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/AXA_Logo.svg/330px-AXA_Logo.svg.png'],
+      ['medi assist', 'https://www.google.com/s2/favicons?domain=www.mediassist.in&sz=128'],
+      ['vidal', 'https://www.google.com/s2/favicons?domain=www.vidalhealth.com&sz=128'],
+      // local copies, resized from the organisations' own sites: echs.gov.in crest, hizuno.com (Edelweiss General
+      // Insurance is now Zuno), manipalcigna.com, safewaytpa.in (Safeway now trades as Health Assist TPA)
+      ['echs', 'assets/insurance/echs.webp'],
+      ['edelweiss', 'assets/insurance/zuno.svg'],
+      ['manipal', 'assets/insurance/manipalcigna.webp'],
+      ['safeway', 'assets/insurance/health-assist.webp'],
+      // Pandit Deen Dayal Upadhyay cashless scheme (UP govt): no scheme logo exists; the UP government seal, as on sects.up.gov.in
+      ['pandit deen dayal', 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Seal_of_Uttar_Pradesh.svg']
+    ];
+    const logoFor = name => (LOGOS.find(([k]) => name.toLowerCase().includes(k)) || [])[1];
+    const badge = name => {   // SBI, CGHS / Vidal -> VI / Medi Assist -> MA / "... (GIC)" -> GIC
+      const short = name.match(/\(([A-Z]{2,5})\)/);
+      if (short) return short[1];
+      const words = name.replace(/\(.*?\)/g, '').split(/\s+/).filter(w => /^[A-Za-z]/.test(w) && !/^(insurance|general|health|company|tpa|and|of|ins)$/i.test(w));
+      if (/^[A-Z]{2,4}$/.test(words[0] || '')) return words[0];
+      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+      return words.slice(0, 2).map(w => w[0].toUpperCase()).join('');
+    };
+    const tile = name => {
+      const src = logoFor(name);
+      return `<li class="ins__tile${src ? '' : ' no-logo'}"><span class="ins__logo">${src
+        ? `<img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<i aria-hidden="true">${badge(name)}</i></span><b>${esc(name)}</b></li>`;
+    };
+    const more = '<li class="ins__tile ins__more"><b>&amp; many more</b><span>All recognised TPAs and health insurers accepted</span></li>';
+    const panel = c => (c.govt.length ? `
+      <div class="ins__gov"><p class="ins__label">Empanelments &amp; government schemes</p><ul>${c.govt.map(tile).join('')}</ul></div>` : '') + `
+      <div class="ins__tpa"><p class="ins__label">Insurance &amp; TPA · ${c.tpa.length}${c.more ? '+' : ''} partners</p><ul>${c.tpa.map(tile).join('')}${c.more ? more : ''}</ul></div>`;
+    box.innerHTML = `
+      <div class="ins__tabs" role="tablist" aria-label="Choose a centre">${INSURANCE.map((c, i) =>
+        `<button class="ins__tab" role="tab" type="button" id="ins-tab-${i}" aria-controls="ins-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${c.city}</button>`).join('')}</div>
+      <div class="ins__panel${INSURANCE[0].govt.length ? '' : ' ins__panel--solo'}" id="ins-panel" role="tabpanel" aria-labelledby="ins-tab-0">${panel(INSURANCE[0])}</div>`;
+    const tabs = [...box.querySelectorAll('.ins__tab')];
+    const pane = box.querySelector('.ins__panel');
+    // a logo that fails to load (or Google's blank 16 px default icon) turns into the letter badge
+    const toBadge = img => { img.closest('.ins__tile').classList.add('no-logo'); img.remove(); };
+    box.addEventListener('error', e => { if (e.target.tagName === 'IMG') toBadge(e.target); }, true);
+    box.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.naturalWidth <= 16) toBadge(e.target); }, true);
+    const show = t => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; });
+      pane.setAttribute('aria-labelledby', t.id);
+      const c = INSURANCE[+t.dataset.i];
+      pane.classList.toggle('ins__panel--solo', !c.govt.length);   // Lucknow: insurers only, full width
+      pane.innerHTML = panel(c);
+    };
+    tabs.forEach(t => t.addEventListener('click', () => show(t)));
+    box.querySelector('.ins__tabs').addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      n.focus(); show(n);
+    });
+  })();
+
+  /* ---------- Google profile cards: live open / closed from the hospital hours ----------
+     All centres: Mon to Sat 9 AM to 8 PM, Sunday closed. Worked out on India time (UTC+5:30)
+     whatever the visitor's own time zone, and refreshed every minute. */
+  (function gmbHours() {
+    const cards = document.querySelectorAll('.gmb');
+    if (!cards.length) return;
+    const OPEN = 9, CLOSE = 20;
+    function state() {
+      const ist = new Date(Date.now() + 330 * 60000);           // shift UTC to IST, read with getUTC*
+      const day = ist.getUTCDay(), mins = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+      const workday = day >= 1 && day <= 6;
+      if (workday && mins >= OPEN * 60 && mins < CLOSE * 60) {
+        return { open: true, html: (CLOSE * 60 - mins <= 60 ? '<b>Closing soon</b>' : '<b>Open now</b>') + ' · Closes 8 PM' };
+      }
+      let when;
+      if (workday && mins < OPEN * 60) when = '9 AM';
+      else if (day === 6 || day === 0) when = '9 AM Mon';          // Saturday evening or Sunday
+      else when = '9 AM tomorrow';
+      return { open: false, html: '<b>Closed</b> · Opens ' + when };
+    }
+    function paint() {
+      const s = state();
+      cards.forEach(card => {
+        card.classList.toggle('is-open', s.open);
+        card.classList.toggle('is-closed', !s.open);
+        const el = card.querySelector('[data-gmb-status]');
+        if (el) el.innerHTML = s.html;
+      });
+    }
+    paint();
+    setInterval(paint, 60000);
+  })();
+
+  /* ---------- Directions: route starts from where the visitor is ----------
+     Phones: the link opens the Google Maps app, which already starts from "Your location".
+     Desktop: Google Maps leaves "From" empty, so ask the browser for the visitor's location first
+     and pass it as the starting point. Denied, unsupported or slow (8 s): open the plain link. */
+  (function directionsFromHere() {
+    const desktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!desktop || !('geolocation' in navigator)) return;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[data-directions]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      if (a.classList.contains('is-locating')) return;
+      a.classList.add('is-locating');
+      a.setAttribute('aria-busy', 'true');
+      let done = false;
+      const open = url => {
+        if (done) return; done = true;
+        clearTimeout(timer);
+        a.classList.remove('is-locating');
+        a.removeAttribute('aria-busy');
+        const win = window.open(url, '_blank', 'noopener');
+        if (!win) location.href = url;                 // pop-up blocked: open it in this tab instead
+      };
+      const timer = setTimeout(() => open(a.href), 8000);
+      navigator.geolocation.getCurrentPosition(pos => {
+        const u = new URL(a.href);
+        u.searchParams.set('origin', pos.coords.latitude.toFixed(5) + ',' + pos.coords.longitude.toFixed(5));
+        u.searchParams.set('travelmode', 'driving');
+        open(u.toString());
+      }, () => open(a.href), { enableHighAccuracy: false, timeout: 7000, maximumAge: 600000 });
+    });
+  })();
+
+  /* ---------- How it works: the dot travels the path as you scroll ----------
+     Scroll down and it moves forward, scroll up and it moves back, stop and it stops.
+     Progress = how far the path has moved through the screen (bottom 85% -> top 30%). */
+  (function journeyDot() {
+    const path = document.getElementById('jrPath');
+    const dot = document.querySelector('.jr__dot');
+    const track = document.querySelector('.jr__track');
+    if (!path || !dot || !track) return;
+    const stations = [...document.querySelectorAll('.jr__st')];
+    const stops = [0.166, 0.5, 0.833];
+    const len = path.getTotalLength();
+    let queued = false;
+    const place = () => {
+      queued = false;
+      const r = track.getBoundingClientRect(), vh = window.innerHeight;
+      if (!vh) return;                       // window not laid out yet (hidden tab / zero height)
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.55)));
+      const pt = path.getPointAtLength(p * len);
+      dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+      stations.forEach((st, k) => st.classList.toggle('is-on', p >= stops[k] - 0.02));
+    };
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    place();
+  })();
 
   /* ---------- speciality ticker (decorative copy of the list above) ---------- */
   const tick = document.getElementById('ticker');
@@ -224,52 +557,110 @@
     <div class="faq__item reveal" style="--d:${Math.min(i, 3)};--row:${i}">
       <h3 class="chart__row"><button class="faq__q chart__q" type="button" aria-expanded="false" aria-controls="faq-a-${i}" id="faq-q-${i}">
         <span class="chart__ac" aria-hidden="true">${ACUITY[i] || ''}</span><span class="chart__txt">${esc(f[0])}</span><span class="chart__plus" aria-hidden="true"></span></button></h3>
-      <div class="faq__a chart__ans" id="faq-a-${i}" role="region" aria-labelledby="faq-q-${i}" hidden><p>${esc(f[1])}</p></div>
+      <div class="faq__a chart__ans" id="faq-a-${i}" role="region" aria-labelledby="faq-q-${i}" aria-hidden="true" inert><div><p>${esc(f[1])}</p></div></div>
     </div>`).join('');
+  // answers slide open/closed (css: .faq__item.is-open); closed ones are inert for keyboards + screen readers
+  function setFaq(q, open) {
+    const item = q.closest('.faq__item'), a = document.getElementById(q.getAttribute('aria-controls'));
+    q.setAttribute('aria-expanded', String(open));
+    item.classList.toggle('is-open', open);
+    a.setAttribute('aria-hidden', String(!open));
+    a.inert = !open;
+  }
+  function openFaq(q) {
+    faqList.querySelectorAll('.faq__q[aria-expanded="true"]').forEach(o => { if (o !== q) setFaq(o, false); });
+    setFaq(q, true);
+  }
   faqList.addEventListener('click', e => {
     const q = e.target.closest('.faq__q');
     if (!q) return;
-    const open = q.getAttribute('aria-expanded') !== 'true';
-    faqList.querySelectorAll('.faq__q[aria-expanded="true"]').forEach(o => {
-      o.setAttribute('aria-expanded', 'false');
-      document.getElementById(o.getAttribute('aria-controls')).hidden = true;
-    });
-    if (!open) return;
-    q.setAttribute('aria-expanded', 'true');
-    const a = document.getElementById(q.getAttribute('aria-controls'));
-    a.hidden = false;
-    if (!reduceMotion) { a.classList.remove('is-focusing'); void a.offsetWidth; a.classList.add('is-focusing'); }
+    if (q.getAttribute('aria-expanded') === 'true') setFaq(q, false); else openFaq(q);
   });
+  // desktop with a mouse: resting the pointer on a question opens it. Uses real pointer movement plus a
+  // short pause, so the list moving under a still cursor (as answers open/close) never chains openings.
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let faqHoverTimer;
+  faqList.addEventListener('pointermove', e => {
+    if (!canHover.matches || e.pointerType !== 'mouse') return;
+    const q = e.target.closest('.faq__q');
+    clearTimeout(faqHoverTimer);
+    if (!q || q.getAttribute('aria-expanded') === 'true') return;
+    faqHoverTimer = setTimeout(() => openFaq(q), 150);
+  });
+  faqList.addEventListener('pointerleave', () => clearTimeout(faqHoverTimer));
 
   /* ---------- booking form ----------
-     No booking backend exists. The form validates, then opens a pre-filled
-     email to the hospital's published address. */
+     No booking backend exists. Short form (user 2026-11-30: "only ask necessary details"): name, phone,
+     branch, what it is about; the hospital calls back to fix the day and time. The form validates, then opens
+     WhatsApp chat with the hospital (+91 73981 77735) with everything already typed in. */
+  const WHATSAPP = '917398177735';
+  const QUICK = ['OPD consultation', 'Home visit', 'Surgery booking', 'Eye investigation'];
   const dis = document.getElementById('f-dis');
-  SPECIALITIES.forEach(s => { const o = document.createElement('option'); o.textContent = s[0]; dis.appendChild(o); });
+  const group = (label, items) => {
+    const g = document.createElement('optgroup'); g.label = label;
+    items.forEach(t => { const o = document.createElement('option'); o.textContent = t; g.appendChild(o); });
+    dis.appendChild(g);
+  };
+  group('Type of visit', QUICK);
+  group('Eye problem / service', SPECIALITIES.map(s => s[0]));
   const city = document.getElementById('f-city');
+  const fName = document.getElementById('f-name');
+  const fPhone = document.getElementById('f-phone');
 
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-disease]');
     if (a && a.dataset.disease) dis.value = a.dataset.disease;
   });
+  // quick cards above the form: pick the visit type, then go to the name field
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-concern]');
+    if (!a) return;
+    dis.value = a.dataset.concern;
+    document.querySelectorAll('.bk__qcard').forEach(c => c.classList.toggle('is-picked', c === a));
+    setTimeout(() => fName.focus({ preventScroll: true }), 450);
+  });
+  // doctor cards: "Book appointment" picks that doctor's city and names the doctor in the WhatsApp message
+  let chosenDoctor = '';
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#book"]');
+    if (!a) return;
+    chosenDoctor = a.dataset.doctor || '';
+    if (a.dataset.city) { city.value = a.dataset.city; check(city, 'e-city'); }
+  });
 
-  function check(sel, errId) {
-    const ok = !!sel.value;
-    sel.closest('.field').classList.toggle('has-error', !ok);
-    sel.setAttribute('aria-invalid', String(!ok));
+  function check(el, errId, valid) {
+    const ok = valid ? valid(el.value) : !!el.value;
+    el.closest('.field').classList.toggle('has-error', !ok);
+    el.setAttribute('aria-invalid', String(!ok));
     document.getElementById(errId).hidden = ok;
     return ok;
   }
+  // Indian mobile: 10 digits, allowing +91 / 0 in front and spaces or dashes
+  const phoneDigits = v => { let d = v.replace(/\D/g, ''); if (d.length > 10) d = d.replace(/^(91|0)/, ''); return d; };
+  const okName = v => v.trim().length >= 2;
+  const okPhone = v => /^[6-9]\d{9}$/.test(phoneDigits(v));
   city.addEventListener('change', () => check(city, 'e-city'));
   dis.addEventListener('change', () => check(dis, 'e-dis'));
+  fName.addEventListener('blur', () => { if (fName.value) check(fName, 'e-name', okName); });
+  fPhone.addEventListener('blur', () => { if (fPhone.value) check(fPhone, 'e-phone', okPhone); });
   document.getElementById('book-form').addEventListener('submit', e => {
     e.preventDefault();
-    const a = check(city, 'e-city'), b = check(dis, 'e-dis');
-    if (!a) { city.focus(); return; }
-    if (!b) { dis.focus(); return; }
-    const subject = `Book an Appointment - ${city.value} - ${dis.value}`;
-    const body = `Select City: ${city.value}\nSelect Disease: ${dis.value}\n`;
-    window.location.href = `mailto:appointment@ritieyecare.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const checks = [
+      [fName, check(fName, 'e-name', okName)],
+      [fPhone, check(fPhone, 'e-phone', okPhone)],
+      [city, check(city, 'e-city')],
+      [dis, check(dis, 'e-dis')],
+    ];
+    const bad = checks.find(c => !c[1]);
+    if (bad) { bad[0].focus(); return; }
+    const msg = [
+      `Hello Riti Eye Care, I'd like to book a visit.`,
+      `Name: ${fName.value.trim()}`,
+      `Phone: ${phoneDigits(fPhone.value)}`,
+      `Branch: ${city.value}`,
+      `About: ${dis.value}`,
+    ].concat(chosenDoctor ? [`Doctor: ${chosenDoctor}`] : []).join('\n');
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
 
   /* ---------- header & nav ---------- */

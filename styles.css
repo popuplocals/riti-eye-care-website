@@ -479,6 +479,12 @@ address{font-style:normal}
 .brand--light{background:#ffffff;border-radius:var(--radius-sm);padding:10px 14px}
 .brand--light .brand__logo{height:58px}
 @media (max-width:600px){.header .brand__logo{height:50px}}
+/* header: animated eye (transparent, cut from the brand reveal video) + wordmark, as on the Riti reference site */
+.header .brand{gap:4px}
+.brand__eye img{height:58px;width:auto;display:block}
+.brand__word{font-weight:600;font-size:21px;letter-spacing:-.01em;line-height:1;color:var(--ink);white-space:nowrap}
+.brand__word em{font-style:normal;font-weight:400;color:var(--ink-3)}
+@media (max-width:600px){.brand__eye img{height:48px}.brand__word{font-size:18px}}
 
 /* =========================================================
    ART DIRECTION — taken from the Riti brand board
@@ -658,7 +664,7 @@ h3{font-weight:600}
 .centres{padding-bottom:clamp(64px,8vw,110px)}
 .cities{display:grid;gap:0;margin-top:clamp(8px,2vw,24px)}
 .city{position:relative;min-height:clamp(560px,78vh,780px);display:flex;align-items:flex-end;overflow:hidden;background:var(--brand-dkgreen)}
-.city__scene{position:absolute;inset:0}
+.city__scene{position:absolute;inset:0;z-index:0} /* own layer: the lens blur stays behind the city name and the Google card */
 .city__scene img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
 .city:hover .city__scene img{transform:scale(1.02)}
 .city__scene::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,97,49,.62) 0%,rgba(6,97,49,.18) 38%,rgba(6,97,49,0) 60%)}
@@ -1679,11 +1685,9 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
 .jr__st b,.jr__mini b{position:absolute;top:-10px;right:-8px;min-width:34px;height:34px;padding:0 6px;border-radius:999px;background:var(--brand-dkgreen);color:#fff;font:400 16px/34px var(--display);letter-spacing:.04em;text-align:center}
 .jr__st--1 b{background:var(--brand-teal)}
 .jr__st--3 b{background:var(--brand-green)}
-@media (prefers-reduced-motion:no-preference){
-  .jr__st{animation:jrGlow 7s ease-in-out infinite}
-  .jr__st--1{animation-delay:.3s}.jr__st--2{animation-delay:3.2s}.jr__st--3{animation-delay:5.6s}
-  @keyframes jrGlow{0%,22%,100%{box-shadow:0 18px 30px -18px rgba(6,97,49,.55)}8%{box-shadow:0 0 0 10px rgba(154,200,208,.45),0 18px 30px -18px rgba(6,97,49,.55)}}
-}
+/* steps light up when the scroll-driven dot reaches them (script.js adds .is-on); no timed loop */
+.jr__st{transition:box-shadow .35s var(--ease),transform .35s var(--ease)}
+.jr__st.is-on{box-shadow:0 0 0 10px rgba(154,200,208,.45),0 18px 30px -18px rgba(6,97,49,.55)}
 @media (prefers-reduced-motion:reduce){.jr__dot{display:none}}
 .jr__steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);text-align:center}
 .jr__step h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.2vw,32px);letter-spacing:.02em;color:var(--brand-dkgreen);margin-bottom:10px}
@@ -2167,3 +2171,304 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
 .tech--monitors .mc dt{margin:20px 12px 0;line-height:1.1}
 .tech--monitors .mc dd{margin:8px 12px 0;line-height:1.55}
 .tech--monitors .mc dd.mc__hi{align-self:flex-start;margin:10px 12px 0}
+
+/* 2026-11-30: looping eye (drawn on a canvas by script.js) + services card motion on hover */
+.brand__eye canvas{height:58px;width:auto;display:block}
+@media (max-width:600px){.brand__eye canvas{height:48px}}
+/* (the card keeps its original position:sticky, so it stays next to the list while scrolling;
+   sticky also anchors the absolute .spec__logo badge) */
+.spec__logo{position:absolute;top:clamp(22px,2.6vw,34px);right:clamp(22px,2.6vw,34px);z-index:2;display:grid;place-items:center;
+  width:96px;height:84px;border-radius:22px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.spec__logo img,.spec__logo canvas{width:74px;height:auto;display:block}
+.spec__panel-inner.is-in .spec__num{animation:specNum .5s var(--ease) both}
+.spec__panel-inner.is-in h3{animation:specUp .45s var(--ease) .05s both}
+.spec__panel-inner.is-in p{animation:specUp .45s var(--ease) .1s both}
+.spec__panel-inner.is-in .link-btn{animation:specUp .45s var(--ease) .15s both}
+@keyframes specUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes specNum{from{opacity:0;transform:scale(.82)}}
+@media (prefers-reduced-motion:reduce){.spec__panel-inner.is-in *{animation:none}}
+/* faster card switch on hover: quick fade-out, snappier entrance */
+.spec__panel-inner{transition:opacity 120ms var(--ease),transform 120ms var(--ease)}
+.spec__panel-inner.is-in .spec__num{animation-duration:.35s}
+.spec__panel-inner.is-in h3,.spec__panel-inner.is-in p,.spec__panel-inner.is-in .link-btn{animation-duration:.3s}
+.spec__panel-inner.is-in p{animation-delay:.04s}
+.spec__panel-inner.is-in .link-btn{animation-delay:.08s}
+
+/* 2026-11-30: FAQ answers slide open/closed (hover or click); replaces the instant hidden toggle */
+.faq__board .chart__ans{display:grid;grid-template-rows:0fr;opacity:0;padding-bottom:0;
+  transition:grid-template-rows .38s var(--ease),opacity .3s var(--ease),padding-bottom .38s var(--ease)}
+.faq__board .chart__ans>div{overflow:hidden;min-height:0}
+.faq__board .chart__ans p{transform:translateY(-6px);transition:transform .38s var(--ease)}
+.faq__board .faq__item.is-open .chart__ans{grid-template-rows:1fr;opacity:1;padding-bottom:20px}
+.faq__board .faq__item.is-open .chart__ans p{transform:none}
+.faq__board .faq__item.is-open .chart__q .chart__txt{color:#3F929D}
+@media (prefers-reduced-motion:reduce){.faq__board .chart__ans,.faq__board .chart__ans p{transition:none}}
+
+/* 2026-11-30: doctor cards like v2 (photo in a dotted eye ring, city, focus, years, book button) */
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.docc{position:relative;display:flex;flex-direction:column;gap:16px;padding:18px 18px 16px;background:#fff;border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.docc::before{content:"";position:absolute;right:0;top:0;width:180px;height:120px;pointer-events:none;
+  background:radial-gradient(circle,rgba(13,28,31,.13) 1.1px,transparent 1.6px) 0 0/8px 8px;
+  -webkit-mask:radial-gradient(ellipse at 100% 0%,#000,transparent 70%);mask:radial-gradient(ellipse at 100% 0%,#000,transparent 70%)}
+.docc:hover{border-color:rgba(74,170,48,.5);box-shadow:0 18px 40px -26px rgba(13,17,21,.45)}
+.docc__top{position:relative;display:flex;align-items:center;gap:18px}
+.docc__photo{position:relative;flex:none;width:80px;height:80px;margin:8px;border-radius:50%;background:#f4f7f7;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.docc__photo::before{content:"";position:absolute;inset:-8px;border-radius:50%;opacity:.55;
+  background:repeating-conic-gradient(var(--brand-dkgreen) 0 1.4deg,transparent 1.4deg 7.5deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));
+  transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.docc__photo img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.docc:hover .docc__photo{transform:translateY(-3px)}
+.docc:hover .docc__photo::before{transform:rotate(45deg);opacity:1}
+.docc:hover .docc__photo img{transform:scale(1.06)}
+.docc__who{min-width:0}
+.docc__city{margin:0;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.docc h3{margin:4px 0 3px;font:600 21px/1.15 Poppins,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);text-transform:none}
+.docc__focus{margin:0;font-size:15px;color:var(--ink-2)}
+.docc__foot{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.docc__yrs{margin:0;display:flex;align-items:baseline;gap:6px;line-height:1}
+.docc__yrs b{font-family:var(--display);font-weight:400;font-size:34px;color:var(--brand-dkgreen);letter-spacing:.01em}
+.docc__yrs span{font-size:11px;font-weight:500;line-height:1.15;color:var(--ink-2)}
+.docc__book{flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:#0d1c1f;color:#fff;
+  font:600 14.5px/1 Poppins,system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
+.docc__book span{transition:transform .25s}
+.docc__book:hover{background:var(--brand-green)}
+.docc__book:hover span{transform:translateX(3px)}
+.docc__book:focus-visible{outline:3px solid var(--brand-teal);outline-offset:2px}
+@media (max-width:1100px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.docs{grid-template-columns:minmax(0,1fr);gap:10px}.docc{padding:14px 14px 12px}.docc__photo{width:64px;height:64px;margin:6px}
+  .docc h3{font-size:18px}.docc__yrs b{font-size:28px}.docc__book{height:38px;padding:0 14px;font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.docc__photo,.docc__photo::before,.docc__photo img{transition:none}}
+
+/* 2026-11-30: Google Business profile card on each city band, in the old info card's place
+   (old .city__card removed; approved design A: map, address, rating, live open/closed, Directions / Call / Reviews) */
+.city__gmb{position:relative;z-index:3;width:clamp(300px,26vw,380px);
+  display:flex;flex-direction:column;background:#fff;color:#0d1c1f;border-radius:18px;overflow:hidden;box-shadow:0 28px 56px -24px rgba(0,0,0,.55)}
+.city:nth-child(even) .city__gmb{margin-left:auto}
+.gmb__addr{margin:-6px 0 10px;font-style:normal;font-size:12.5px;line-height:1.45;color:#5b6b6e}
+.gmb__map{height:clamp(120px,10vw,150px);background:#e8eeeb}
+.gmb__map iframe{display:block;width:100%;height:100%;border:0}
+.gmb__body{padding:14px 16px 16px}
+.gmb__kicker{display:flex;align-items:center;gap:6px;margin:0;font-size:11.5px;font-weight:600;color:var(--brand-teal);letter-spacing:.02em}
+.gmb__kicker svg{width:15px;height:15px;fill:currentColor}
+.gmb__kicker .tick,.gmb__btn .tick{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gmb__name{margin:4px 0 10px;font-size:15.5px;font-weight:600;line-height:1.3}
+.gmb__rating{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#f2f7f5;border-radius:12px}
+.gmb__score{font-family:var(--display);font-size:38px;line-height:1;color:var(--brand-dkgreen)}
+.gmb__stars{position:relative;display:block;width:90px;height:18px}
+.gmb__stars svg{display:block;width:90px;height:18px;fill:#d9d9d9}
+.gmb__stars-on{position:absolute;inset:0 auto 0 0;width:var(--fill);overflow:hidden}
+.gmb__stars-on svg{fill:#f2a900}
+.gmb__count{display:block;margin-top:3px;font-size:12.5px;color:#3a4a4d}
+.gmb__hours{display:flex;align-items:flex-start;gap:9px;margin:12px 0 14px;font-size:13.5px;line-height:1.4}
+.gmb__hours small{display:block;font-size:12px;color:#5b6b6e}
+.gmb__dot{width:9px;height:9px;flex:none;margin-top:5px;border-radius:50%;background:#9aa8aa}
+.gmb.is-open .gmb__dot{background:var(--brand-green);box-shadow:0 0 0 4px rgba(74,170,48,.2);animation:gmbPulse 2.4s ease-in-out infinite}
+.gmb.is-closed .gmb__dot{background:#c9503c}
+.gmb__status b{font-weight:600}
+.gmb.is-open .gmb__status b{color:#2f7d1f}
+.gmb.is-closed .gmb__status b{color:#b3412f}
+@keyframes gmbPulse{50%{box-shadow:0 0 0 7px rgba(74,170,48,0)}}
+.gmb__actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gmb__btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:8px 4px;
+  border:1px solid #d9d9d9;border-radius:12px;font-size:12.5px;font-weight:600;color:var(--brand-dkgreen);text-decoration:none;
+  transition:background .2s,border-color .2s,transform .2s}
+.gmb__btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.gmb__btn .tick{fill:currentColor;stroke:none}
+.gmb__btn:hover{background:#f2f7f5;border-color:var(--brand-teal);transform:translateY(-1px)}
+.gmb__btn--main{background:var(--brand-dkgreen);border-color:var(--brand-dkgreen);color:#fff}
+.gmb__btn--main svg{fill:currentColor;stroke:none}
+.gmb__btn--main:hover{background:var(--brand-green);border-color:var(--brand-green)}
+.gmb__btn:focus-visible{outline:3px solid var(--brand-teal);outline-offset:2px}
+/* desktop/tablet (user 2026-11-30 "at circle place that gmb profile"): tall card on the side opposite the
+   big city name (right on Lucknow and Rewari, left on Prayagraj), middle of the band on wide screens */
+@media (min-width:701px){
+  .city__gmb{margin-left:auto}
+  .city:nth-child(even) .city__gmb{margin-left:0}
+}
+@media (min-width:1001px){
+  .city{align-items:center}
+}
+@media (max-width:700px){
+  .city__gmb,.city:nth-child(even) .city__gmb{width:auto;margin:0;border:1px solid var(--line);box-shadow:0 18px 36px -22px rgba(0,0,0,.35)}
+  .gmb__map{height:150px}
+}
+@media (prefers-reduced-motion:reduce){.gmb.is-open .gmb__dot{animation:none}.gmb__btn{transition:none}}
+
+/* 2026-11-30: Directions button while the browser looks up the visitor's location */
+.gmb__btn.is-locating{cursor:progress;opacity:.8}
+.gmb__btn.is-locating svg{animation:gmbLocate .9s ease-in-out infinite alternate}
+@keyframes gmbLocate{to{transform:translateY(-2px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.gmb__btn.is-locating svg{animation:none}}
+
+/* 2026-11-30: services right-hand panel = v2-style service card (white, photo on top, "05 · Retina", title, text, Book for this) */
+.spec__panel.spec-card{display:block;min-height:0;padding:0;background:#fff;color:#0d1c1f;border:1px solid #e3e9e7;border-radius:20px;
+  overflow:hidden;box-shadow:0 30px 60px -36px rgba(6,97,49,.35)}
+.spec-card .spec__panel-inner{display:flex;flex-direction:column}
+.spec-card__media{margin:0;aspect-ratio:16/10;overflow:hidden;background:#e8eeeb}
+.spec-card__media img{display:block;width:100%;height:100%;object-fit:cover}
+.spec-card__body{padding:clamp(20px,2vw,28px) clamp(22px,2.2vw,30px) clamp(24px,2.4vw,32px)}
+.spec__panel.spec-card .spec-card__kicker{margin:0 0 10px;max-width:none;font-size:14px;font-weight:500;color:#3a4a4d}
+.spec__panel.spec-card h3{margin:0 0 12px;font-size:clamp(26px,2.3vw,32px);font-weight:600;line-height:1.15;letter-spacing:-.01em;color:#0d1c1f}
+.spec__panel.spec-card .spec-card__text{margin:0 0 20px;max-width:46ch;font-size:16.5px;line-height:1.55;color:#4d5d60}
+.spec-card__book{display:inline-flex;align-items:center;gap:6px;font-size:15.5px;font-weight:600;color:var(--brand-dkgreen);text-decoration:none}
+.spec-card__book span{transition:transform .25s var(--ease)}
+.spec-card__book:hover{color:var(--brand-green)}
+.spec-card__book:hover span{transform:translateX(4px)}
+.spec-card__book:focus-visible{outline:3px solid var(--brand-teal);outline-offset:3px;border-radius:4px}
+.spec-card .spec__panel-inner.is-in .spec-card__media img{animation:specPhoto .45s var(--ease) both}
+.spec-card .spec__panel-inner.is-in .spec-card__book{animation:specUp .3s var(--ease) .1s both}
+@keyframes specPhoto{from{opacity:.4;transform:scale(1.06)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.spec-card .spec__panel-inner.is-in *{animation:none}}
+@media (max-width:900px){.spec__panel.spec-card{display:none}} /* phones/tablets: accordion only, as before */
+
+/* 2026-11-30: testimonials - "Share your feedback" buttons for each centre */
+.fb{margin-top:clamp(26px,3vw,40px)}
+.fb__title{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--brand-dkgreen)}
+.fb__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.fb__btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1.5px solid var(--brand-dkgreen);border-radius:999px;
+  background:#fff;color:var(--brand-dkgreen);font-size:15px;font-weight:600;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.fb__btn svg{width:16px;height:16px;fill:#f2a900;flex:none}
+.fb__arrow{font-size:13px;opacity:.7;transition:transform .2s}
+.fb__btn:hover{background:var(--brand-dkgreen);color:#fff;transform:translateY(-1px)}
+.fb__btn:hover .fb__arrow{transform:translate(2px,-2px);opacity:1}
+.fb__btn:focus-visible{outline:3px solid var(--brand-teal);outline-offset:3px}
+@media (max-width:480px){.fb__list{display:grid;grid-template-columns:1fr}.fb__btn{justify-content:center;width:100%}}
+@media (prefers-reduced-motion:reduce){.fb__btn,.fb__arrow{transition:none}}
+.fb__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:440px}
+.fb__btn{justify-content:center;gap:6px;width:100%;padding:0 10px;font-size:14.5px}
+@media (max-width:480px){.fb__list{grid-template-columns:1fr;max-width:none}} /* phones: one button per line */
+
+/* 2026-11-30: booking form with the reference site's fields + quick cards above it */
+.bk__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.bk__grid .field{margin-bottom:18px;min-width:0}
+.bk__full{grid-column:1/-1}
+.input{width:100%;min-height:56px;padding:0 16px;font:400 16px Poppins,sans-serif;color:var(--ink);background:#F7F7F7;border:0;
+  border-bottom:2px solid #3F929D;border-radius:8px 8px 0 0;transition:border-color var(--t-micro),box-shadow var(--t-micro)}
+.input:focus{outline:3px solid rgba(74,170,48,.3);border-bottom-color:#4AAA30}
+.input[type=date]{padding-right:12px}
+.field.has-error .input,.field.has-error select{border-bottom-color:#c4372c}
+.book--rx .book__form .field__err{font-size:13px}
+.bk__send{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.bk__send svg{width:22px;height:22px}
+.bk__note{margin:12px 0 0;text-align:center;font-size:13px;color:#5b6b6e}
+.bk__quick{list-style:none;position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:clamp(40px,5vw,64px)}
+.bk__qcard{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;padding:22px 44px 22px 22px;background:#fff;border:1px solid #dbe6e4;
+  border-radius:16px;color:var(--ink);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+.bk__qcard b{font-size:17px;font-weight:600;color:#0d1c1f}
+.bk__qcard span{font-size:14px;line-height:1.5;color:#4d5d60}
+.bk__qcard i{position:absolute;top:20px;right:20px;font-style:normal;color:var(--brand-dkgreen);transition:transform .25s var(--ease)}
+.bk__qcard:hover{transform:translateY(-3px);border-color:#3F929D;box-shadow:0 18px 36px -24px rgba(6,97,49,.45)}
+.bk__qcard:hover i{transform:translateX(4px)}
+.bk__qcard.is-picked{border-color:var(--brand-green);box-shadow:inset 0 0 0 1px var(--brand-green)}
+.bk__qcard:focus-visible{outline:3px solid var(--brand-teal);outline-offset:3px}
+@media (max-width:1000px){.bk__quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.bk__grid{grid-template-columns:1fr}.bk__quick{gap:10px}.bk__qcard{padding:16px 36px 16px 16px}.bk__qcard b{font-size:15.5px}.bk__qcard span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.bk__qcard,.bk__qcard i{transition:none}}
+
+/* 2026-11-30: insurance partners per centre (tabs Lucknow / Prayagraj / Rewari; logo tiles as on v2) */
+.ins{margin-top:clamp(32px,4vw,52px)}
+.ins__tabs{display:inline-flex;gap:4px;padding:4px;margin-bottom:16px;background:#fff;border-radius:999px;box-shadow:0 10px 24px -18px rgba(6,97,49,.5)}
+.ins__tab{border:0;background:transparent;padding:11px 22px;border-radius:999px;font:500 15px/1 Poppins,sans-serif;color:#3a4a4d;cursor:pointer;transition:background .2s,color .2s}
+.ins__tab:hover{color:var(--brand-dkgreen)}
+.ins__tab[aria-selected=true]{background:var(--brand-dkgreen);color:#fff}
+.ins__tab:focus-visible{outline:3px solid var(--brand-teal);outline-offset:2px}
+.ins__panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.9fr);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(6,97,49,.45)}
+.ins__gov{padding:26px;background:#f2f7f5;border-right:1px solid #e1e9e6}
+.ins__tpa{padding:26px 28px}
+.ins__label{margin:0;font-size:14px;font-weight:500;color:#4d5d60}
+.ins__gov ul,.ins__tpa ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.ins__tpa ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ins__tile{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 12px;background:#fff;border:1px solid #e1e7e5;border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.ins__tile:hover{border-color:#9AC8D0;box-shadow:0 10px 22px -18px rgba(6,97,49,.5)}
+.ins__gov .ins__tile{border-color:rgba(74,170,47,.4)}
+.ins__logo{flex:none;display:grid;place-items:center;width:72px;height:40px}
+.ins__gov .ins__logo{width:56px;height:46px}
+.ins__logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.ins__logo i{display:none}
+.no-logo .ins__logo{width:40px;height:40px}
+.no-logo .ins__logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(63,145,157,.12);color:#3F929D;
+  font-style:normal;font-weight:700;font-size:13px;letter-spacing:.02em}
+.ins__tile b{font-size:14px;font-weight:500;line-height:1.3;color:#0d1c1f}
+@media (max-width:1200px){.ins__tpa ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.ins__panel{grid-template-columns:1fr}.ins__gov{border-right:0;border-bottom:1px solid #e1e9e6}.ins__tpa ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ins__tabs{display:flex}.ins__tab{flex:1;padding:11px 6px}.ins__gov,.ins__tpa{padding:20px}.ins__tpa ul{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ins__tab,.ins__tile{transition:none}}
+.ins__logo{overflow:hidden}
+.ins__logo img{width:auto;height:auto;max-width:72px;max-height:40px}
+.ins__gov .ins__logo img{max-width:56px;max-height:46px}
+
+/* 2026-11-30 (later): insurance text on the left, partner panel on the right */
+.insurance__inner.ins-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.55fr);align-items:start;gap:36px clamp(32px,4.5vw,72px)}
+.ins-copy{position:sticky;top:120px}
+.ins-copy .ins__big{font-size:clamp(60px,6.4vw,104px)}
+.ins-copy p:not(.eyebrow){margin-top:18px}
+.ins-copy .insurance__call{margin-top:12px}
+.ins-layout .ins{margin-top:0}
+.ins-layout .ins__panel{grid-template-columns:1fr}
+.ins-layout .ins__gov{border-right:0;border-bottom:1px solid #e1e9e6}
+.ins-layout .ins__gov ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ins-layout .ins__tpa ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ins__more{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;background:#f2f7f5;border-style:dashed;border-color:#9AC8D0}
+.ins__more b{font-weight:600;color:var(--brand-dkgreen)}
+.ins__more span{font-size:12.5px;line-height:1.35;color:#4d5d60}
+@media (max-width:1200px){.ins-layout .ins__tpa ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.insurance__inner.ins-layout{grid-template-columns:1fr}.ins-copy{position:static}}
+@media (max-width:520px){.ins-layout .ins__gov ul,.ins-layout .ins__tpa ul{grid-template-columns:1fr}}
+.ins-copy .ins__big{font-size:clamp(52px,5.6vw,94px)}
+
+/* 2026-11-30 (as v2): heading left, intro right, partner panel full width below, call line under it */
+.insurance__inner.ins-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:20px clamp(32px,5vw,80px)}
+.ins-head__lede{margin:0;max-width:34ch;justify-self:end;font-size:clamp(17px,1.4vw,20px);line-height:1.6}
+.ins{margin-top:clamp(32px,4vw,48px)}
+.ins__panel--solo{grid-template-columns:1fr}
+@media (min-width:1201px){.ins__panel--solo .ins__tpa ul{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ins-call{margin-top:22px!important;text-align:center}
+@media (max-width:900px){.insurance__inner.ins-head{grid-template-columns:1fr;align-items:start}.ins-head__lede{justify-self:start}}
+
+/* 2026-11-30: WhatsApp row under Email in the booking contact list (icons by class, so the order can change) */
+.book--rx .book__contact li.bc--wa::before{background-color:#25D366;background-size:24px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z'/%3E%3C/svg%3E")}
+.book--rx .book__contact li.bc--hours::before{background-color:#4AAA30;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+.book--rx .book__contact li.bc--wa:hover{border-color:#25D366}
+
+/* 2026-11-30: services card = moving dot picture (spec-dots.js) on a dark panel, progress squares, then the text */
+.spec__panel.spec-dots{display:block;min-height:0;padding:0;background:#061a11;color:#eef3f0;border-radius:20px;overflow:hidden;
+  box-shadow:0 34px 70px -40px rgba(6,26,17,.8)}
+.spec-dots__stage{position:relative;background:radial-gradient(120% 90% at 50% 45%,#0b2a1c 0%,#061a11 70%)}
+.spec-dots__stage canvas{display:block;width:100%;height:auto;aspect-ratio:640/400}
+.spec-dots__legend{list-style:none;margin:0;padding:14px clamp(22px,2.2vw,30px) 0;display:flex;gap:5px}
+.spec-dots__legend li{width:9px;height:9px;background:rgba(255,255,255,.14);transition:background .3s,box-shadow .3s}
+.spec-dots__legend li.is-done{background:rgba(154,200,208,.45)}
+.spec-dots__legend li.is-on{background:#4aaa30;box-shadow:0 0 0 3px rgba(74,170,48,.25)}
+.spec-dots .spec-card__body{padding:16px clamp(22px,2.2vw,30px) clamp(24px,2.4vw,32px)}
+.spec__panel.spec-dots .spec-card__kicker{margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.04em;color:#9ac8d0}
+.spec__panel.spec-dots h3{margin:0 0 10px;font-size:clamp(24px,2.1vw,30px);font-weight:600;line-height:1.15;color:#fff}
+.spec__panel.spec-dots .spec-card__text{margin:0 0 18px;max-width:46ch;font-size:16px;line-height:1.55;color:#c9d6d1}
+.spec-dots .spec-card__book{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#7fd45f;text-decoration:none}
+.spec-dots .spec-card__book span{transition:transform .25s var(--ease)}
+.spec-dots .spec-card__book:hover{color:#fff}
+.spec-dots .spec-card__book:hover span{transform:translateX(4px)}
+.spec-dots .spec-card__book:focus-visible{outline:3px solid #9ac8d0;outline-offset:3px;border-radius:4px}
+@media (max-width:900px){.spec__panel.spec-dots{display:none}}
+@media (prefers-reduced-motion:reduce){.spec-dots__legend li{transition:none}}
+/* phones: the moving dot picture sits inside the open service, above its text */
+@media (max-width:900px){
+  .spec__desc .spec-dots__stage{margin:2px 8px 16px 48px;border-radius:14px;overflow:hidden;background:#061a11}
+}
+@media (max-width:480px){.spec__desc .spec-dots__stage{margin-left:0;margin-right:0}}
+
+/* 2026-11-30: real WhatsApp mark on the contact row (replaces the rough bubble) */
+.book--rx .book__contact li.bc--wa::before{background-color:#25D366;background-size:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E")}
+
+/* 2026-11-30: dot panel in the first website's colours (dark blue-slate, as its treatment tiles) */
+.spec__panel.spec-dots{background:#0A1115}
+.spec-dots__stage,.spec__desc .spec-dots__stage{background:radial-gradient(ellipse at 50% 55%,#13252B,#0A1115 75%)}
+.spec-dots__legend li.is-on{background:#34baac;box-shadow:0 0 0 3px rgba(52,186,172,.25)}
+.spec-dots__legend li.is-done{background:rgba(52,186,172,.4)}
+.spec__panel.spec-dots .spec-card__kicker{color:#7fd1c6}
+.spec-dots .spec-card__book{color:#5fd0c2}
+
+/* 2026-11-30: nicer badge for partners without a logo (now only Cafe Gramin) */
+.no-logo .ins__logo i{background:linear-gradient(135deg,#3F929D,#066131);color:#fff;border-radius:12px;font-size:14px;letter-spacing:.04em;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 6px 14px -8px rgba(6,97,49,.6)}

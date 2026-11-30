@@ -178,6 +178,8 @@
   window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.classList.add('is-on'); }, { passive: true });
   document.addEventListener('mouseleave', () => cursor.classList.remove('is-on'));
 
+  // city bands: lens circle over the big city photo is back (user 2026-11-30 "keep this circle like old one");
+  // the Google profile card sits above the photo, so the lens closes while the mouse is on the card
   const lensTargets = document.querySelectorAll('.lens, .city__scene, .about__media, .signs__media, .tech__media, .centre__photo, .city__photo');
   lensTargets.forEach(el => {
     el.classList.add('lensable');
