@@ -108,6 +108,30 @@
   const legendDots = legend ? [...legend.children] : [];
   if (dotCanvas && window.RitiDots) window.RitiDots.mount(dotCanvas);
 
+  /* 3D eye (user 2026-11-30: "i want this type insted of that doted black drwaing", the first website's three.js eye):
+     eye3d.js + three.js load only when the services section comes near; until then (or if WebGL is missing)
+     the moving dot picture shows. Every service has its own 3D view (keys = DOT_KEYS). */
+  let eye3d = null, shownKey = DOT_KEYS[0];
+  const stageBox = document.querySelector('.spec-dots__stage');
+  const specSection = document.getElementById('specialities');
+  if (stageBox && specSection && 'IntersectionObserver' in window) {
+    const near = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      near.disconnect();
+      import('./eye3d.js?v=115').then(m => {
+        eye3d = m.createEye3D(stageBox);
+        eye3d.setCondition(shownKey);
+        stageBox.classList.add('has-3d');
+      }).catch(() => { /* no WebGL / offline: keep the dots */ });
+    }, { rootMargin: '700px 0px' });
+    near.observe(specSection);
+  }
+  function showArt(key, instant) {
+    shownKey = key;
+    if (window.RitiDots) window.RitiDots.show(key, instant);
+    if (eye3d) eye3d.setCondition(key);
+  }
+
   let swapTimer, current = 0;
   function showPanel(i, animate) {
     const s = SPECIALITIES[i];
@@ -122,7 +146,7 @@
       if (animate && !reduceMotion) { void panelInner.offsetWidth; panelInner.classList.add('is-in'); }
     };
     // the dots start sweeping into the new picture straight away; the text follows a moment later
-    if (window.RitiDots) window.RitiDots.show(DOT_KEYS[i], !animate);
+    showArt(DOT_KEYS[i], !animate);
     legendDots.forEach((d, k) => { d.classList.toggle('is-on', k === i); d.classList.toggle('is-done', k < i); });
     clearTimeout(swapTimer);   // moving fast over the list: only the last item hovered is shown
     if (animate && !reduceMotion) { panelInner.classList.add('is-swapping'); swapTimer = setTimeout(apply, 70); }
@@ -186,11 +210,12 @@
     if (mqMobile.matches) {
       const box = document.querySelector(`#spec-d-${i} > div`);
       if (box && stage.parentNode !== box) box.prepend(stage);
-      if (window.RitiDots) window.RitiDots.show(DOT_KEYS[i], !animate);
+      showArt(DOT_KEYS[i], !animate);
     } else if (stage.parentNode !== stageHome) {
       stageHome.insertBefore(stage, stageNext);
-      if (window.RitiDots) window.RitiDots.show(DOT_KEYS[current], true);
+      showArt(DOT_KEYS[current], true);
     }
+    if (eye3d) eye3d.resize();
   }
   placeStage(0, false);
   mqMobile.addEventListener('change', () => {
@@ -321,19 +346,24 @@
       if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
       return words.slice(0, 2).map(w => w[0].toUpperCase()).join('');
     };
-    const tile = name => {
+    const tile = (name, gov) => {
       const src = logoFor(name);
-      return `<li class="ins__tile${src ? '' : ' no-logo'}"><span class="ins__logo">${src
+      return `<li class="ins__tile${gov ? ' ins__tile--gov' : ''}${src ? '' : ' no-logo'}"><span class="ins__logo">${src
         ? `<img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<i aria-hidden="true">${badge(name)}</i></span><b>${esc(name)}</b></li>`;
     };
     const more = '<li class="ins__tile ins__more"><b>&amp; many more</b><span>All recognised TPAs and health insurers accepted</span></li>';
-    const panel = c => (c.govt.length ? `
-      <div class="ins__gov"><p class="ins__label">Empanelments &amp; government schemes</p><ul>${c.govt.map(tile).join('')}</ul></div>` : '') + `
-      <div class="ins__tpa"><p class="ins__label">Insurance &amp; TPA · ${c.tpa.length}${c.more ? '+' : ''} partners</p><ul>${c.tpa.map(tile).join('')}${c.more ? more : ''}</ul></div>`;
+    // every centre in one grid like Lucknow (user 2026-11-30 "make them like in lucknow combine all"):
+    // government schemes / empanelments first (green edge), then insurers & TPAs, then "& many more"
+    const panel = c => {
+      const n = c.govt.length + c.tpa.length;
+      const label = c.govt.length ? 'Schemes, insurance &amp; TPA' : 'Insurance &amp; TPA';
+      return `
+      <div class="ins__tpa"><p class="ins__label">${label} · ${n}${c.more ? '+' : ''} partners</p><ul>${c.govt.map(g => tile(g, true)).join('')}${c.tpa.map(t => tile(t)).join('')}${c.more ? more : ''}</ul></div>`;
+    };
     box.innerHTML = `
       <div class="ins__tabs" role="tablist" aria-label="Choose a centre">${INSURANCE.map((c, i) =>
         `<button class="ins__tab" role="tab" type="button" id="ins-tab-${i}" aria-controls="ins-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${c.city}</button>`).join('')}</div>
-      <div class="ins__panel${INSURANCE[0].govt.length ? '' : ' ins__panel--solo'}" id="ins-panel" role="tabpanel" aria-labelledby="ins-tab-0">${panel(INSURANCE[0])}</div>`;
+      <div class="ins__panel ins__panel--solo" id="ins-panel" role="tabpanel" aria-labelledby="ins-tab-0">${panel(INSURANCE[0])}</div>`;
     const tabs = [...box.querySelectorAll('.ins__tab')];
     const pane = box.querySelector('.ins__panel');
     // a logo that fails to load (or Google's blank 16 px default icon) turns into the letter badge
@@ -343,9 +373,7 @@
     const show = t => {
       tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; });
       pane.setAttribute('aria-labelledby', t.id);
-      const c = INSURANCE[+t.dataset.i];
-      pane.classList.toggle('ins__panel--solo', !c.govt.length);   // Lucknow: insurers only, full width
-      pane.innerHTML = panel(c);
+      pane.innerHTML = panel(INSURANCE[+t.dataset.i]);
     };
     tabs.forEach(t => t.addEventListener('click', () => show(t)));
     box.querySelector('.ins__tabs').addEventListener('keydown', e => {
