@@ -377,10 +377,22 @@ export function createEye3D(host) {
     if (!visible || reduce) render(performance.now(), 0);
   }
 
-  function setCondition(k) {
+  function setCondition(k, instant) {
     Object.assign(T, BASE, POSE[k] || {});
     since = 0;
-    if (reduce || !visible) { Object.assign(S, T); render(performance.now(), 0); }
+    if (instant || reduce || !visible) { Object.assign(S, T); render(performance.now(), 0); }
+  }
+
+  // a still picture of one service's view (phones show one per service; the live eye moves to the one in view).
+  // Renders that view, copies the canvas, then puts the current view straight back, all before the screen repaints.
+  function snapshot(k) {
+    const keepS = { ...S }, keepT = { ...T }, keepSince = since;
+    Object.assign(T, BASE, POSE[k] || {}); Object.assign(S, T); since = 99;
+    render(performance.now(), 0);
+    const url = canvas.toDataURL('image/png');
+    Object.assign(S, keepS); Object.assign(T, keepT); since = keepSince;
+    render(performance.now(), 0);
+    return url;
   }
 
   function render(t, dt) {
@@ -554,5 +566,5 @@ export function createEye3D(host) {
     if (visible && !raf && !reduce) raf = requestAnimationFrame(loop);
   }).observe(host);
 
-  return { canvas, setCondition, resize };
+  return { canvas, setCondition, snapshot, resize };
 }

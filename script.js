@@ -88,7 +88,7 @@
       <button class="spec__btn" type="button" aria-expanded="${i === 0}" aria-controls="spec-d-${i}" data-i="${i}">
         <span class="n">${pad(i + 1)}</span><span>${esc(s[0])}</span><span class="chev" aria-hidden="true"></span>
       </button>
-      <div class="spec__desc" id="spec-d-${i}"><div><p>${esc(s[1])}</p><a class="link-btn" href="#book" data-disease="${esc(s[0])}">Book an Appointment</a></div></div>
+      <div class="spec__desc" id="spec-d-${i}"><div><p>${esc(s[1])}</p><a class="link-btn" href="#book" data-disease="${esc(s[0])}">Book an Appointment</a><div class="spec__pic" aria-hidden="true"></div></div></div>
     </li>`).join('');
 
   const panelInner = document.querySelector('.spec__panel-inner');
@@ -118,21 +118,47 @@
     const near = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting)) return;
       near.disconnect();
-      import('./eye3d.js?v=115').then(m => {
+      import('./eye3d.js?v=116').then(m => {
         eye3d = m.createEye3D(stageBox);
-        eye3d.setCondition(shownKey);
+        eye3d.setCondition(shownKey, true);
         stageBox.classList.add('has-3d');
-      }).catch(() => { /* no WebGL / offline: keep the dots */ });
+        makeStills();
+      }).catch(() => { list.classList.add('no-3d'); /* no WebGL / offline: keep the dots */ });
     }, { rootMargin: '700px 0px' });
     near.observe(specSection);
-  }
+  } else list.classList.add('no-3d');
   function showArt(key, instant) {
     shownKey = key;
     if (window.RitiDots) window.RitiDots.show(key, instant);
-    if (eye3d) eye3d.setCondition(key);
+    if (eye3d) eye3d.setCondition(key, instant);
+  }
+  /* phones (user 2026-12-01 "make this section like right side open all not just title only in mobile"): every
+     service is open (title, text, Book link, picture). Each picture box gets a still of that service's 3D view;
+     the one live, moving eye sits in the box nearest the middle of the screen and moves along while scrolling. */
+  let stillsDone = false;
+  function makeStills() {
+    if (stillsDone || !eye3d || !mqMobile.matches) return;
+    stillsDone = true;
+    let k = 0;
+    const step = () => {
+      if (!mqMobile.matches) { stillsDone = false; return; }
+      const pic = document.querySelector(`#spec-d-${k} .spec__pic`);
+      if (pic && !pic.querySelector('img')) {
+        try {
+          const img = new Image();
+          img.alt = ''; img.decoding = 'async'; img.src = eye3d.snapshot(DOT_KEYS[k]);
+          pic.prepend(img); pic.classList.add('has-still');
+        } catch (e) { /* keep the box empty */ }
+      }
+      if (++k < DOT_KEYS.length) setTimeout(step, 30);
+    };
+    step();
+  }
+  function syncExpanded() {   // phones: every service open; wider screens: only the selected one
+    list.querySelectorAll('.spec__btn').forEach(b => b.setAttribute('aria-expanded', String(mqMobile.matches || +b.dataset.i === current)));
   }
 
-  let swapTimer, current = 0;
+  let swapTimer, current = 0, liveIdx = 0;
   function showPanel(i, animate) {
     const s = SPECIALITIES[i];
     const apply = () => {
@@ -161,13 +187,22 @@
   list.addEventListener('mouseleave', () => { overList = false; });
   function followScroll() {
     specTick = false;
-    if (mqMobile.matches || overList) return;
+    if (mqMobile.matches) { mobileFollow(); return; }
+    if (overList) return;
     const r = list.getBoundingClientRect(), mid = window.innerHeight * 0.5;
     if (r.bottom < 0 || r.top > window.innerHeight) return;
     const btns = list.querySelectorAll('.spec__btn');
     let best = 0, dist = Infinity;
     btns.forEach((b, k) => { const br = b.getBoundingClientRect(); const d = Math.abs(br.top + br.height / 2 - mid); if (d < dist) { dist = d; best = k; } });
     select(best);
+  }
+  function mobileFollow() {   // phones: move the live eye into the picture nearest the middle of the screen
+    if (list.classList.contains('no-3d')) return;
+    const r = list.getBoundingClientRect(), mid = window.innerHeight * 0.5;
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    let best = liveIdx, dist = Infinity;
+    list.querySelectorAll('.spec__pic').forEach((p, k) => { const b = p.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - mid); if (d < dist) { dist = d; best = k; } });
+    if (best !== liveIdx) placeStage(best, false);
   }
   window.addEventListener('scroll', () => { if (!specTick) { specTick = true; requestAnimationFrame(followScroll); } }, { passive: true });
 
@@ -191,14 +226,10 @@
 
   list.addEventListener('click', e => {
     const btn = e.target.closest('.spec__btn');
-    if (!btn) return;
+    if (!btn || mqMobile.matches) return;   // phones: every service is already open
     const i = +btn.dataset.i;
-    const wasOpen = btn.getAttribute('aria-expanded') === 'true';
-    list.querySelectorAll('.spec__btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
-    // On mobile, tapping an open item closes it; on desktop one item is always selected.
-    btn.setAttribute('aria-expanded', mqMobile.matches && wasOpen ? 'false' : 'true');
-    if (!mqMobile.matches && i !== current) { current = i; showPanel(i, true); }
-    if (mqMobile.matches && !wasOpen) placeStage(i, true);
+    list.querySelectorAll('.spec__btn').forEach(b => b.setAttribute('aria-expanded', String(b === btn)));
+    if (i !== current) { current = i; showPanel(i, true); }
   });
 
   /* phones (user 2026-11-30 "Yes, on phones too"): the one moving dot picture moves into the service that is open,
@@ -208,8 +239,9 @@
   function placeStage(i, animate) {
     if (!stage) return;
     if (mqMobile.matches) {
-      const box = document.querySelector(`#spec-d-${i} > div`);
-      if (box && stage.parentNode !== box) box.prepend(stage);
+      const box = document.querySelector(`#spec-d-${i} .spec__pic`);
+      if (box && stage.parentNode !== box) box.appendChild(stage);
+      liveIdx = i;
       showArt(DOT_KEYS[i], !animate);
     } else if (stage.parentNode !== stageHome) {
       stageHome.insertBefore(stage, stageNext);
@@ -217,10 +249,12 @@
     }
     if (eye3d) eye3d.resize();
   }
+  syncExpanded();
   placeStage(0, false);
   mqMobile.addEventListener('change', () => {
-    const open = list.querySelector('.spec__btn[aria-expanded="true"]');
-    placeStage(open ? +open.dataset.i : current, false);
+    syncExpanded();
+    placeStage(mqMobile.matches ? liveIdx : current, false);
+    if (mqMobile.matches) { makeStills(); mobileFollow(); }
   });
   // keyboard: arrow keys move through the index
   list.addEventListener('keydown', e => {

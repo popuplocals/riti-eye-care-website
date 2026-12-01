@@ -2594,3 +2594,35 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
 /* 2026-12-01: no sideways slide at any width (at 1024 px the hero eye drawing poked 18 px past the edge).
    clip, not hidden: it does not turn the page into a scroll box, so sticky elements keep working. */
 html,body{overflow-x:clip}
+/* 2026-12-01: phones centre the "Find an Eye Doctor" button under the Best-In-class text (user: "make that button center") */
+@media (max-width:700px){.bl__text .btn{display:flex;width:fit-content;margin-left:auto;margin-right:auto}}
+/* 2026-12-01: phones: Technology cards as full-width rows, machine picture on the left and the name + short line
+   next to it (user: "arrange it like less text at same side look good rearrange it"; the 2-per-row cards had the
+   text squeezed into a tall narrow column). Rows 1 and 5 are flexible spacers so the text sits centred beside the picture. */
+@media (max-width:700px){
+  .tm__grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  .tech--monitors .mc{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px;padding:10px 12px 10px 10px!important;border-radius:18px}
+  .tech--monitors .mc__screen{grid-column:1;grid-row:1/6;align-self:center;border-radius:12px}
+  .tech--monitors .mc dt,.tech--monitors .mc dd{grid-column:2;margin-left:0!important;margin-right:0!important}
+  .tech--monitors .mc dt{grid-row:2;margin-top:0!important;font-size:19px!important;line-height:1.1}
+  .tech--monitors .mc dd{grid-row:3;margin-top:5px!important;font-size:13.5px!important;line-height:1.45!important}
+  .tech--monitors .mc dd.mc__hi{grid-row:3;justify-self:start;margin-top:6px!important;padding:1px 9px;font-size:12px}
+  .tech--monitors .mc dd.mc__hi + dd{grid-row:4}
+}
+/* 2026-12-01: phones/tablets (<=900 px): every service open, like the reference (title, text, Book link, picture);
+   each picture box holds a still of that service's 3D view, and the live eye sits in the box nearest mid-screen */
+@media (max-width:900px){
+  #spec-list .spec__desc{grid-template-rows:1fr!important;transition:none}
+  #spec-list .spec__btn{cursor:default;background:none!important;padding-left:4px!important;color:var(--ink);font-weight:500}
+  #spec-list .spec__btn .n{color:var(--accent)}
+  #spec-list .spec__btn .chev{display:none}
+  #spec-list .spec__desc p{padding-bottom:12px}
+  #spec-list .spec__desc .link-btn{margin:0 0 14px 48px}
+  .spec__pic{position:relative;margin:0 8px 22px 48px;aspect-ratio:640/400;border-radius:14px;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 55%,#13252B,#0A1115 75%)}
+  .spec__pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .spec__pic .spec-dots__stage{position:absolute!important;inset:0;margin:0!important;border-radius:0}
+  .spec__pic .spec-dots__stage canvas{width:100%;height:100%}
+  #spec-list.no-3d .spec__pic:not(:has(.spec-dots__stage)){display:none}
+}
+@media (max-width:480px){.spec__pic{margin-left:0;margin-right:0}}
