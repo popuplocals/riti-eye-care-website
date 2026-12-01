@@ -2480,3 +2480,55 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
 .spec-dots__stage{position:relative}
 .spec-dots__stage .eye-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .spec-dots__stage.has-3d #spec-canvas{visibility:hidden}
+
+/* =========================================================
+   2026-12-01: phone layout pass (user: "website is not optimize for phone").
+   Phone height was ~28,800 px (35 screens). Phones only (<=700px); desktop unchanged.
+   ========================================================= */
+@media (max-width:700px){
+  /* 1. calmer section spacing (was 80-90 px top and bottom) */
+  section:not(.hero):not(.packages){padding-top:52px;padding-bottom:52px}
+  .section-head{margin-bottom:24px}
+
+  /* 2. hero: headline first, smaller photo collage under it */
+  .hero__copy{order:-1}
+  .hero__media.hero__ages{max-width:300px;margin:6px auto 0}
+  .hero__lede{font-size:16px}
+  /* quick services: 2 x 2, compact */
+  .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+  .quick a{grid-template-columns:1fr!important;row-gap:6px;padding:14px 14px 16px!important}
+  .quick a strong{font-size:15px;line-height:1.25}
+  .quick a span:not(.quick__icon){font-size:12.5px;line-height:1.4}
+  .quick a .arrow{display:none}
+
+  /* 3. long card lists become sideways swipe rows (one card + a peek of the next) */
+  .why__grid,.tm__grid,.docs{display:flex!important;grid-template-columns:none!important;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter));
+    padding:4px var(--gutter) 16px;scroll-padding-left:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .why__grid::-webkit-scrollbar,.tm__grid::-webkit-scrollbar,.docs::-webkit-scrollbar{display:none}
+  .why__grid>*,.tm__grid>*,.docs>*{flex:0 0 84%;min-width:0;scroll-snap-align:start;grid-column:auto!important;grid-row:auto!important}
+  .why__tile--1{min-height:0!important;padding-top:120px!important}
+  .swipe-hint{display:flex;align-items:center;gap:8px;margin:-4px 0 0;font-size:13px;color:var(--ink-2)}
+  .swipe-hint::after{content:"→";animation:swipeNudge 1.4s ease-in-out infinite}
+
+  /* 4. insurance: two logos per row */
+  .ins__tpa ul,.ins__panel--solo .ins__tpa ul{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  .ins__tile{flex-direction:column;justify-content:center;text-align:center;gap:6px;min-height:96px;padding:10px 8px}
+  .ins__tile b{font-size:12.5px}
+  .ins__more{grid-column:1/-1;min-height:0;padding:12px 14px}
+
+  /* 5. city bands: shorter photo and map */
+  .city__scene{height:230px}
+  .gmb__map{height:120px}
+
+  /* 6. footer: quick links in two columns */
+  .fv3__grid{gap:28px}
+  .fv3__grid > nav ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+}
+@keyframes swipeNudge{50%{transform:translateX(5px)}}
+@media (min-width:701px){.swipe-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.swipe-hint::after{animation:none}}
+@media (max-width:700px){
+  .why--cards .why__grid{display:flex!important;grid-template-columns:none!important}
+  .why--cards .why__grid>*{flex:0 0 84%}
+}
