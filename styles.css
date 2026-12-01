@@ -2501,15 +2501,31 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
   .quick a span:not(.quick__icon){font-size:12.5px;line-height:1.4}
   .quick a .arrow{display:none}
 
-  /* 3. long card lists become sideways swipe rows (one card + a peek of the next) */
-  .why__grid,.tm__grid,.docs{display:flex!important;grid-template-columns:none!important;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
-    scroll-snap-type:x mandatory;margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter));
-    padding:4px var(--gutter) 16px;scroll-padding-left:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .why__grid::-webkit-scrollbar,.tm__grid::-webkit-scrollbar,.docs::-webkit-scrollbar{display:none}
-  .why__grid>*,.tm__grid>*,.docs>*{flex:0 0 84%;min-width:0;scroll-snap-align:start;grid-column:auto!important;grid-row:auto!important}
-  .why__tile--1{min-height:0!important;padding-top:120px!important}
-  .swipe-hint{display:flex;align-items:center;gap:8px;margin:-4px 0 0;font-size:13px;color:var(--ink-2)}
-  .swipe-hint::after{content:"→";animation:swipeNudge 1.4s ease-in-out infinite}
+  /* 3. (user 2026-12-01 "insted of swip just u can give it 2 rows") card lists two per row, every card fully visible.
+        The first try (sideways swipe rows) looked cut off on real phones and was removed. */
+  .why__grid,.why--cards .why__grid,.tm__grid,.docs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;gap:10px!important}
+  .why__grid>*,.tm__grid>*,.docs>*{min-width:0;grid-column:auto!important;grid-row:auto!important}
+  /* why choose us: compact tiles */
+  .why__tile,.why__tile--1{min-height:0!important;padding:16px 14px!important}
+  .why__tile--1::before{display:none}
+  .why__tile h3{font-size:19px!important;line-height:1.1;margin:10px 0 6px}
+  .why__tile p{font-size:13px!important;line-height:1.5}
+  /* technology: small machine cards */
+  .mc{padding:8px 8px 12px}
+  .mc dt{margin-top:10px;font-size:16px;line-height:1.1}
+  .mc dd{font-size:12.5px;line-height:1.45}
+  /* doctors: photo on top, centred, small book button */
+  .docc{padding:12px 10px 12px;gap:10px;text-align:center}
+  .docc::before{display:none}
+  .docc__top{flex-direction:column;gap:6px}
+  .docc__photo{width:64px;height:64px;margin:6px auto 2px}
+  .docc h3{font-size:15px!important;line-height:1.2}
+  .docc__city{font-size:12px}
+  .docc__focus{font-size:12.5px}
+  .docc__foot{flex-direction:column;gap:8px;padding-top:10px}
+  .docc__yrs{justify-content:center}
+  .docc__yrs b{font-size:24px}
+  .docc__book{width:100%;justify-content:center;height:36px!important;padding:0 8px!important;font-size:12.5px!important}
 
   /* 4. insurance: two logos per row */
   .ins__tpa ul,.ins__panel--solo .ins__tpa ul{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
@@ -2525,10 +2541,15 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
   .fv3__grid{gap:28px}
   .fv3__grid > nav ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
 }
-@keyframes swipeNudge{50%{transform:translateX(5px)}}
-@media (min-width:701px){.swipe-hint{display:none}}
-@media (prefers-reduced-motion:reduce){.swipe-hint::after{animation:none}}
 @media (max-width:700px){
-  .why--cards .why__grid{display:flex!important;grid-template-columns:none!important}
-  .why--cards .why__grid>*{flex:0 0 84%}
+  /* tighter gaps between sections (two paddings stacked looked like empty screens on real phones) */
+  section:not(.hero):not(.packages){padding-top:40px;padding-bottom:40px}
+  /* labels like "HIGHLY SKILLED EYE SPECIALISTS" wrap instead of running off the screen (phones with larger text) */
+  .eyebrow{max-width:100%;white-space:normal;letter-spacing:.08em;font-size:12px!important;line-height:1.35;height:auto}
+}
+/* 2026-12-01: phones show the hero headline, text and buttons straight away (they used to fade/sharpen in
+   only after script.js ran, so the first phone screen looked blank for 1-2 s or longer on slow connections) */
+@media (max-width:700px){
+  .js .hero .reveal-up{opacity:1;transform:none;transition:none}
+  .hero__title.is-pulling .fw{filter:none;opacity:1;transform:none;transition:none}
 }
