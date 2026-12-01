@@ -2569,3 +2569,28 @@ html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-in
   .why__tile h3{margin:0!important;font-size:20px!important}
   .why__tile p{grid-column:1/-1;margin:10px 0 0!important;font-size:14.5px!important;line-height:1.55}
 }
+
+/* 2026-12-01: phones (user: "only show soe then give option to show more and fix these")
+   - insurance shows its first 6 logos and the doctors their first 4 cards, then a "Show all" button
+   - doctor cards: the "Book appointment" button no longer gets cut at both ends with larger phone text (it may
+     wrap to two lines), and "40+ yrs experience" sits on one centred line */
+.show-more{display:none}
+@media (max-width:700px){
+  .ins__tpa ul.is-collapsed>li:nth-child(n+7){display:none}
+  .docs.is-collapsed>li:nth-child(n+5){display:none}
+  .show-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:14px 0 0;padding:10px 18px;
+    border:1.5px solid var(--brand-dkgreen);border-radius:999px;background:#fff;color:var(--brand-dkgreen);
+    font:600 15px/1.25 Poppins,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .show-more::after{content:"";width:8px;height:8px;margin-top:-4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+  .show-more[aria-expanded="true"]::after{margin-top:4px;transform:rotate(-135deg)}
+  .show-more:focus-visible{outline:3px solid var(--brand-teal);outline-offset:2px}
+  .docc__yrs{align-items:center;flex-wrap:wrap;gap:4px 6px}
+  .docc__yrs span br{display:none}
+  .docc__foot{margin-top:auto}
+  .docc__yrs span{font-size:12px}
+  .docc__book{height:auto!important;min-height:38px;padding:8px 10px!important;white-space:normal;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+  .docc__book span{display:none}
+}
+/* 2026-12-01: no sideways slide at any width (at 1024 px the hero eye drawing poked 18 px past the edge).
+   clip, not hidden: it does not turn the page into a scroll box, so sticky elements keep working. */
+html,body{overflow-x:clip}

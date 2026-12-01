@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="styles.css?v=120">
+<link rel="stylesheet" href="styles.css?v=121">
 <script>document.documentElement.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('ritiIntro')){document.documentElement.classList.add('intro-on');setTimeout(function(){var r=document.documentElement;if(r.classList.contains('intro-on')){r.classList.remove('intro-on');var b=document.getElementById('intro');if(b)b.remove();document.dispatchEvent(new Event('riti:introdone'))}},6000)}}catch(e){}</script>
 </head>
 <body>
@@ -386,14 +386,14 @@
       <h2 id="doc-h">The Most Qualified Skillful &amp; Professional Staff</h2>
     </div>
     <!-- 6 doctor cards (same people, photos and details as v2, 2026-11-30); "Book appointment" picks the city and doctor in the form -->
-    <ul class="docs">
+    <ul class="docs is-collapsed" id="docs-list">
       <li class="docc reveal" style="--d:0">
         <div class="docc__top">
           <span class="docc__photo"><img src="https://api.ritieyecare.com/uploads/images/1777022564731-140034399.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
           <div class="docc__who"><p class="docc__city">Lucknow</p><h3>Dr. Sanjay Kackar</h3><p class="docc__focus">Glaucoma &amp; more</p></div>
         </div>
         <div class="docc__foot">
-          <p class="docc__yrs"><b>40+</b><span>yrs<br>experience</span></p>
+          <p class="docc__yrs"><b>40+</b><span>yrs <br>experience</span></p>
           <a class="docc__book" href="#book" data-city="Lucknow" data-doctor="Dr. Sanjay Kackar" aria-label="Book an appointment with Dr. Sanjay Kackar">Book appointment <span aria-hidden="true">→</span></a>
         </div>
       </li>
@@ -403,7 +403,7 @@
           <div class="docc__who"><p class="docc__city">Lucknow</p><h3>Dr. Jay Shree</h3><p class="docc__focus">Ophthalmology</p></div>
         </div>
         <div class="docc__foot">
-          <p class="docc__yrs"><b>33+</b><span>yrs<br>experience</span></p>
+          <p class="docc__yrs"><b>33+</b><span>yrs <br>experience</span></p>
           <a class="docc__book" href="#book" data-city="Lucknow" data-doctor="Dr. Jay Shree" aria-label="Book an appointment with Dr. Jay Shree">Book appointment <span aria-hidden="true">→</span></a>
         </div>
       </li>
@@ -413,7 +413,7 @@
           <div class="docc__who"><p class="docc__city">Prayagraj</p><h3>Dr. Vibhor Gupta</h3><p class="docc__focus">Glaucoma &amp; more</p></div>
         </div>
         <div class="docc__foot">
-          <p class="docc__yrs"><b>15+</b><span>yrs<br>experience</span></p>
+          <p class="docc__yrs"><b>15+</b><span>yrs <br>experience</span></p>
           <a class="docc__book" href="#book" data-city="Prayagraj" data-doctor="Dr. Vibhor Gupta" aria-label="Book an appointment with Dr. Vibhor Gupta">Book appointment <span aria-hidden="true">→</span></a>
         </div>
       </li>
@@ -423,7 +423,7 @@
           <div class="docc__who"><p class="docc__city">Prayagraj</p><h3>Dr. Rana</h3><p class="docc__focus">Uveitis &amp; more</p></div>
         </div>
         <div class="docc__foot">
-          <p class="docc__yrs"><b>15+</b><span>yrs<br>experience</span></p>
+          <p class="docc__yrs"><b>15+</b><span>yrs <br>experience</span></p>
           <a class="docc__book" href="#book" data-city="Prayagraj" data-doctor="Dr. Rana" aria-label="Book an appointment with Dr. Rana">Book appointment <span aria-hidden="true">→</span></a>
         </div>
       </li>
@@ -433,7 +433,7 @@
           <div class="docc__who"><p class="docc__city">Prayagraj</p><h3>Dr. Saraswati</h3><p class="docc__focus">Glaucoma &amp; more</p></div>
         </div>
         <div class="docc__foot">
-          <p class="docc__yrs"><b>6+</b><span>yrs<br>experience</span></p>
+          <p class="docc__yrs"><b>6+</b><span>yrs <br>experience</span></p>
           <a class="docc__book" href="#book" data-city="Prayagraj" data-doctor="Dr. Saraswati" aria-label="Book an appointment with Dr. Saraswati">Book appointment <span aria-hidden="true">→</span></a>
         </div>
       </li>
@@ -443,11 +443,12 @@
           <div class="docc__who"><p class="docc__city">Rewari</p><h3>Dr. Harpal Jhagta</h3><p class="docc__focus">Glaucoma &amp; more</p></div>
         </div>
         <div class="docc__foot">
-          <p class="docc__yrs"><b>15+</b><span>yrs<br>experience</span></p>
+          <p class="docc__yrs"><b>15+</b><span>yrs <br>experience</span></p>
           <a class="docc__book" href="#book" data-city="Rewari" data-doctor="Dr. Harpal Jhagta" aria-label="Book an appointment with Dr. Harpal Jhagta">Book appointment <span aria-hidden="true">→</span></a>
         </div>
       </li>
     </ul>
+    <button class="show-more" type="button" aria-controls="docs-list" aria-expanded="false" data-label="Show all 6 doctors">Show all 6 doctors</button>
   </div>
 </section>
 
@@ -716,7 +717,7 @@
 <a class="fab" href="tel:+917398177735" aria-label="Call us at 073981 77735"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg></a>
 
 <script src="spec-dots.js?v=112" defer></script>
-<script src="script.js?v=115" defer></script>
+<script src="script.js?v=116" defer></script>
 <script src="fx.js?v=93" defer></script>
 </body>
 </html>

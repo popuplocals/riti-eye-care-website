@@ -358,7 +358,8 @@
       const n = c.govt.length + c.tpa.length;
       const label = c.govt.length ? 'Schemes, insurance &amp; TPA' : 'Insurance &amp; TPA';
       return `
-      <div class="ins__tpa"><p class="ins__label">${label} · ${n}${c.more ? '+' : ''} partners</p><ul>${c.govt.map(g => tile(g, true)).join('')}${c.tpa.map(t => tile(t)).join('')}${c.more ? more : ''}</ul></div>`;
+      <div class="ins__tpa"><p class="ins__label">${label} · ${n}${c.more ? '+' : ''} partners</p><ul class="is-collapsed" id="ins-ul">${c.govt.map(g => tile(g, true)).join('')}${c.tpa.map(t => tile(t)).join('')}${c.more ? more : ''}</ul>
+      <button class="show-more" type="button" aria-controls="ins-ul" aria-expanded="false" data-label="Show all ${n} partners">Show all ${n} partners</button></div>`;
     };
     box.innerHTML = `
       <div class="ins__tabs" role="tablist" aria-label="Choose a centre">${INSURANCE.map((c, i) =>
@@ -746,6 +747,22 @@
     };
     requestAnimationFrame(tick);
   }
+
+  /* "Show all" buttons (user 2026-12-01 "only show some then give option to show more"): on phones the insurance
+     logos (first 6) and the doctors (first 4) start shortened; CSS hides the rest while the list has .is-collapsed */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.show-more');
+    if (!b) return;
+    const list = document.getElementById(b.getAttribute('aria-controls'));
+    if (!list) return;
+    const open = list.classList.toggle('is-collapsed') === false;
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? 'Show fewer' : b.dataset.label;
+    if (!open) {   // folding back up: bring the list top back on screen if it scrolled away
+      const top = list.getBoundingClientRect().top;
+      if (top < 0) window.scrollBy({ top: top - 90, behavior: 'smooth' });
+    }
+  });
 
   const revealEls = document.querySelectorAll('.reveal, .reveal-mask');
   const counters = document.querySelectorAll('[data-count]');
